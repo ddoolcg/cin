@@ -1,0 +1,7 @@
+<resources>
+    <style name="view_scale">
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_width">0px</item>
+        <item name="android:layout_height">0px</item>
+    </style>
+</resources>

@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="model"
+            type="com.lcg.ycjy.model.IdCard" />
+    </data>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:fitsSystemWindows="true"
+        android:orientation="vertical"
+        tools:context=".activity.AuthorActivity">
+
+        <include
+            layout="@layout/comment_title"
+            app:title="@{model}" />
+
+        <TextView
+            style="@style/text_content"
+            android:layout_marginStart="@dimen/activity_margin"
+            android:layout_marginTop="26dp"
+            android:text="实名认证"
+            android:textSize="25sp" />
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginStart="@dimen/activity_margin"
+            android:layout_marginTop="50dp"
+            android:layout_marginEnd="@dimen/activity_margin">
+
+            <EditText
+                style="@style/text_content"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/shape_corners_8"
+                android:backgroundTint="#2E3138"
+                android:hint="请输入真实姓名"
+                android:lines="1"
+                android:maxLength="10"
+                android:paddingStart="@dimen/activity_margin"
+                android:paddingEnd="@dimen/activity_margin"
+                android:text="@={model.name}" />
+
+        </FrameLayout>
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginStart="@dimen/activity_margin"
+            android:layout_marginTop="20dp"
+            android:layout_marginEnd="@dimen/activity_margin">
+
+            <EditText
+                style="@style/text_content"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/shape_corners_8"
+                android:backgroundTint="#2E3138"
+                android:digits="0123456789Xx"
+                android:hint="请输入身份证号"
+                android:lines="1"
+                android:maxLength="18"
+                android:paddingStart="@dimen/activity_margin"
+                android:paddingEnd="@dimen/activity_margin"
+                android:text="@={model.id}" />
+        </FrameLayout>
+
+        <Button
+            style="@style/btn_fill"
+            android:layout_marginTop="60dp"
+            android:enabled="@{!model.name.empty&amp;&amp;model.id.length==18}"
+            android:onClick="@{model::clickRight}"
+            android:text="认 证" />
+    </LinearLayout>
+</layout>

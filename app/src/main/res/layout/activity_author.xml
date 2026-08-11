@@ -1,0 +1,268 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <import type="android.view.View" />
+
+        <variable
+            name="model"
+            type="com.lcg.ycjy.model.Author" />
+    </data>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:fitsSystemWindows="true"
+        android:orientation="vertical"
+        tools:context=".activity.AuthorActivity">
+
+        <include
+            layout="@layout/comment_title"
+            app:title="@{model}" />
+
+        <TextView
+            style="@style/text_content"
+            android:layout_marginStart="@dimen/activity_margin"
+            android:layout_marginTop="26dp"
+            android:text="@{model.headText}"
+            android:textSize="25sp"
+            android:visibility="@{model.headText.empty?View.GONE:View.VISIBLE}" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="20dp"
+            android:paddingStart="@dimen/activity_margin"
+            android:paddingTop="2dp"
+            android:text="8-20个字符，⾄少1个字母和1个数字"
+            android:textColor="#FF7070"
+            android:textSize="12sp"
+            android:visibility="@{model.type==4?View.VISIBLE:View.INVISIBLE}" />
+
+        <com.lcg.base.view.RectImageView
+            header="@{model.avatar}"
+            android:layout_width="76dp"
+            android:layout_height="76dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="12dp"
+            android:src="@color/color_orange"
+            android:visibility="@{model.type==2?View.VISIBLE:View.GONE}"
+            app:half="true" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="14dp"
+            android:layout_marginBottom="10dp"
+            android:text="@{model.nikeName}"
+            android:textColor="@color/text_white"
+            android:textSize="18sp"
+            android:visibility="@{model.type==2?View.VISIBLE:View.GONE}" />
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginStart="@dimen/activity_margin"
+            android:layout_marginTop="20dp"
+            android:layout_marginEnd="@dimen/activity_margin"
+            android:visibility="@{model.type==4?View.GONE:View.VISIBLE}">
+
+            <EditText
+                style="@style/text_content"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/shape_corners_8"
+                android:backgroundTint="#2E3138"
+                android:digits="0123456789"
+                android:hint="请输入手机号"
+                android:inputType="phone"
+                android:lines="1"
+                android:maxLength="11"
+                android:paddingStart="@dimen/activity_margin"
+                android:paddingEnd="@dimen/activity_margin"
+                android:selectAllOnFocus="true"
+                android:text="@={model.phone}" />
+
+            <ImageView
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:layout_gravity="end"
+                android:onClick="@{model::clearPhone}"
+                android:paddingStart="@dimen/activity_margin"
+                android:paddingEnd="@dimen/activity_margin"
+                android:src="@drawable/ic_clear"
+                android:visibility="@{model.phone.empty?View.INVISIBLE:View.VISIBLE}" />
+        </FrameLayout>
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginStart="@dimen/activity_margin"
+            android:layout_marginTop="20dp"
+            android:layout_marginEnd="@dimen/activity_margin"
+            android:visibility="@{model.type==1||model.type==4?View.GONE:View.VISIBLE}">
+
+            <EditText
+                style="@style/text_content"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/shape_corners_8"
+                android:backgroundTint="#2E3138"
+                android:digits="0123456789"
+                android:hint="请输入验证码"
+                android:inputType="number"
+                android:lines="1"
+                android:maxLength="8"
+                android:paddingStart="@dimen/activity_margin"
+                android:paddingEnd="@dimen/activity_margin"
+                android:selectAllOnFocus="true"
+                android:text="@={model.code}" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="29dp"
+                android:layout_gravity="end|center_vertical"
+                android:layout_marginEnd="12dp"
+                android:background="@drawable/bg_send_code"
+                android:enabled="@{model.time.empty}"
+                android:gravity="center"
+                android:onClick="@{model::sendCode}"
+                android:paddingStart="10dp"
+                android:paddingEnd="10dp"
+                android:src="@drawable/ic_clear"
+                android:text="@{model.time.empty?@string/send_code:model.time}"
+                android:textColor="@color/btn_text"
+                android:textSize="11sp" />
+        </FrameLayout>
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginStart="@dimen/activity_margin"
+            android:layout_marginTop="20dp"
+            android:layout_marginEnd="@dimen/activity_margin"
+            android:visibility="@{model.type==1||model.type==4?View.VISIBLE:View.GONE}">
+
+            <EditText
+                style="@style/text_content"
+                showPassword="@{model.showPassword}"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/shape_corners_8"
+                android:backgroundTint="#2E3138"
+                android:hint="请输入密码"
+                android:inputType="textPassword"
+                android:lines="1"
+                android:maxLength="32"
+                android:paddingStart="@dimen/activity_margin"
+                android:paddingEnd="@dimen/activity_margin"
+                android:selectAllOnFocus="true"
+                android:text="@={model.password}" />
+
+            <ImageView
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:layout_gravity="end"
+                android:onClick="@{()->model.setShowPassword(!model.showPassword)}"
+                android:paddingStart="@dimen/activity_margin"
+                android:paddingEnd="@dimen/activity_margin"
+                android:src="@drawable/ic_show_password"
+                android:visibility="@{model.password.empty?View.INVISIBLE:View.VISIBLE}" />
+        </FrameLayout>
+
+        <Button
+            style="@style/btn_fill"
+            android:layout_marginTop="60dp"
+            android:enabled="@{!model.phone.empty}"
+            android:onClick="@{model::next}"
+            android:text="@{model.btnText}" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp">
+
+            <TextView
+                style="@style/text_content"
+                android:onClick="@{()->model.setType(0)}"
+                android:paddingStart="@dimen/activity_margin"
+                android:paddingEnd="@dimen/activity_margin"
+                android:text="验证码登录"
+                android:textSize="14sp"
+                android:visibility="@{model.type==1?View.VISIBLE:View.GONE}" />
+
+            <View style="@style/view_scale" />
+
+            <TextView
+                style="@style/text_content"
+                android:onClick="@{()->model.setType(1)}"
+                android:paddingStart="@dimen/activity_margin"
+                android:paddingEnd="@dimen/activity_margin"
+                android:text="密码登陆"
+                android:textSize="14sp"
+                android:visibility="@{model.type==0?View.VISIBLE:View.GONE}" />
+
+            <View style="@style/view_scale" />
+
+            <TextView
+                style="@style/text_content"
+                android:onClick="@{()->model.setType(3)}"
+                android:paddingStart="@dimen/activity_margin"
+                android:paddingEnd="@dimen/activity_margin"
+                android:text="忘记密码?"
+                android:textSize="14sp"
+                android:visibility="@{model.type==1?View.VISIBLE:View.GONE}" />
+        </LinearLayout>
+
+        <View style="@style/view_scale" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:visibility="@{model.type==0||model.type==1?View.VISIBLE:View.GONE}"
+            tools:visibility="gone">
+
+            <View style="@style/view_scale" />
+
+            <ImageView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:onClick="@{model::loginQQ}"
+                android:padding="20dp"
+                android:src="@drawable/ic_qq" />
+
+            <View style="@style/view_scale" />
+
+            <ImageView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:onClick="@{model::loginWX}"
+                android:padding="20dp"
+                android:src="@drawable/ic_wx" />
+
+            <View style="@style/view_scale" />
+        </LinearLayout>
+
+        <CheckBox
+            style="@style/text_content"
+            linkEnable="@{true}"
+            android:layout_width="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="10dp"
+            android:button="@null"
+            android:checked="@={model.agreement}"
+            android:drawableStart="@drawable/cb_msg_read"
+            android:drawablePadding="10dp"
+            android:gravity="center_vertical"
+            android:padding="20dp"
+            android:text="@{model.bottomText}"
+            android:textSize="12sp"
+            android:visibility="@{model.type==0||model.type==1?View.VISIBLE:View.GONE}"
+            tools:text="@string/app_name" />
+    </LinearLayout>
+</layout>

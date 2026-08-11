@@ -1,0 +1,415 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <import type="android.view.View" />
+
+        <variable
+            name="model"
+            type="com.lcg.ycjy.model.UserPerfect" />
+    </data>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:fitsSystemWindows="true"
+        android:orientation="vertical"
+        tools:context=".activity.AuthorActivity">
+
+        <include
+            layout="@layout/comment_title"
+            app:title="@{model}" />
+
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:divider="@drawable/shape_line_gray"
+                android:orientation="vertical"
+                android:paddingStart="@dimen/activity_margin"
+                android:paddingEnd="@dimen/activity_margin"
+                android:showDividers="middle">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="54dp"
+                    android:gravity="center_vertical"
+                    android:onClick="@{model::clickAvatar}">
+
+                    <TextView
+                        style="@style/text_content"
+                        android:text="*"
+                        android:textColor="@color/color_red" />
+
+                    <TextView
+                        style="@style/text_content"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:drawableEnd="@{model.avatar==null?@drawable/ic_arrow_right_white:null}"
+                        android:drawableTint="@color/text_gray"
+                        android:text="@{model.avatarString}" />
+
+                    <com.lcg.base.view.RectImageView
+                        header="@{model.avatar}"
+                        android:layout_width="46dp"
+                        android:layout_height="46dp"
+                        android:visibility="@{model.avatar==null?View.GONE:View.VISIBLE}"
+                        app:half="true"
+                        tools:src="@color/color_red" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="54dp"
+                    android:gravity="center_vertical"
+                    android:onClick="@{model::clickCertification}"
+                    android:visibility="@{model.certification.empty?View.GONE:View.VISIBLE}">
+
+                    <TextView
+                        style="@style/text_content"
+                        android:text="*"
+                        android:textColor="@color/color_red" />
+
+                    <TextView
+                        style="@style/text_content"
+                        android:text="@{model.certification}"
+                        tools:text="资质-" />
+
+                    <TextView
+                        style="@style/text_content"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_marginStart="@dimen/activity_margin"
+                        android:drawableEnd="@drawable/ic_arrow_right_white"
+                        android:drawableTint="@color/text_gray"
+                        android:gravity="center_vertical|end"
+                        android:lines="1"
+                        android:text="@{model.certificationText.name}" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="54dp"
+                    android:gravity="center_vertical"
+                    android:onClick="@{model::clickEnterPrise}"
+                    android:visibility='@{"20".equals(model.user.userRole)?View.VISIBLE:View.GONE}'>
+
+                    <TextView
+                        style="@style/text_content"
+                        android:text="*"
+                        android:textColor="@color/color_red" />
+
+                    <TextView
+                        style="@style/text_content"
+                        android:text="所属企业" />
+
+                    <TextView
+                        style="@style/text_content"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_marginStart="@dimen/activity_margin"
+                        android:drawableEnd="@drawable/ic_arrow_right_white"
+                        android:drawableTint="@color/text_gray"
+                        android:gravity="center_vertical|end"
+                        android:lines="1"
+                        android:text="@{model.enterprise.enterpriseName}" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="54dp"
+                    android:gravity="center_vertical"
+                    android:visibility='@{!"20".equals(model.user.userRole)?View.VISIBLE:View.GONE}'>
+
+                    <TextView
+                        style="@style/text_content"
+                        android:text="*"
+                        android:textColor="@color/color_red" />
+
+                    <TextView
+                        style="@style/text_content"
+                        android:text="@{model.enterpriseName}"
+                        tools:text="企业名称-" />
+
+                    <EditText
+                        style="@style/text_content"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_marginStart="@dimen/activity_margin"
+                        android:background="@null"
+                        android:gravity="center_vertical|end"
+                        android:hint="@{@string/hint_(model.enterpriseName)}"
+                        android:lines="1"
+                        android:text="@={model.user.enterpriseName}" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="54dp"
+                    android:gravity="center_vertical"
+                    android:onClick="@{model::clickEnterPriseType}"
+                    android:visibility='@{"10".equals(model.user.userRole)?View.VISIBLE:View.GONE}'>
+
+                    <TextView
+                        style="@style/text_content"
+                        android:text="*"
+                        android:textColor="@color/color_red" />
+
+                    <TextView
+                        style="@style/text_content"
+                        android:text="企业类型" />
+
+                    <TextView
+                        style="@style/text_content"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_marginStart="@dimen/activity_margin"
+                        android:drawableEnd="@drawable/ic_arrow_right_white"
+                        android:drawableTint="@color/text_gray"
+                        android:gravity="center_vertical|end"
+                        android:lines="1"
+                        android:text="@{model.enterpriseType.name}" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="54dp"
+                    android:gravity="center_vertical">
+
+                    <TextView
+                        style="@style/text_content"
+                        android:text="*"
+                        android:textColor="@color/color_red" />
+
+                    <TextView
+                        style="@style/text_content"
+                        android:text="职能部门" />
+
+                    <EditText
+                        style="@style/text_content"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_marginStart="@dimen/activity_margin"
+                        android:background="@null"
+                        android:gravity="center_vertical|end"
+                        android:hint="请输入职能部门"
+                        android:lines="1"
+                        android:text="@={model.user.userDept}" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="54dp"
+                    android:gravity="center_vertical"
+                    android:onClick="@{model::clickProject}"
+                    android:visibility='@{"60".equals(model.user.userRole)?View.VISIBLE:View.GONE}'>
+
+                    <TextView
+                        style="@style/text_content"
+                        android:text="*"
+                        android:textColor="@color/color_red" />
+
+                    <TextView
+                        style="@style/text_content"
+                        android:text="所属项目" />
+
+                    <TextView
+                        style="@style/text_content"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_marginStart="@dimen/activity_margin"
+                        android:drawableEnd="@drawable/ic_arrow_right_white"
+                        android:drawableTint="@color/text_gray"
+                        android:gravity="center_vertical|end"
+                        android:lines="1"
+                        android:text="@{model.project.projectTitle}" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="54dp"
+                    android:gravity="center_vertical"
+                    android:onClick="@{model::clickAddress}">
+
+                    <TextView
+                        style="@style/text_content"
+                        android:text="*"
+                        android:textColor="@color/color_red" />
+
+                    <TextView
+                        style="@style/text_content"
+                        android:text="@{model.address}"
+                        tools:text="地址-" />
+
+                    <TextView
+                        style="@style/text_content"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_marginStart="@dimen/activity_margin"
+                        android:drawableEnd="@drawable/ic_address"
+                        android:gravity="center_vertical|end"
+                        android:lines="1"
+                        android:text="@{model.addressDetail}" />
+                </LinearLayout>
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical">
+
+                    <TextView
+                        style="@style/text_content"
+                        android:layout_height="54dp"
+                        android:gravity="center_vertical"
+                        android:text="*"
+                        android:textColor="@color/color_red"
+                        app:layout_constraintLeft_toLeftOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <TextView
+                        style="@style/text_content"
+                        android:layout_height="54dp"
+                        android:gravity="center_vertical"
+                        android:text="@{model.businessCardString}"
+                        app:layout_constraintLeft_toLeftOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        tools:text="  名片-" />
+
+                    <ImageView
+                        android:layout_width="54dp"
+                        android:layout_height="54dp"
+                        android:onClick="@{model::clickBusinessCard}"
+                        android:scaleType="center"
+                        android:src="@drawable/ic_camera"
+                        app:layout_constraintRight_toRightOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <ImageView
+                        imgNo="@{model.businessCard}"
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:layout_marginTop="54dp"
+                        android:scaleType="fitXY"
+                        app:layout_constraintDimensionRatio="100:62"
+                        app:layout_constraintTop_toTopOf="parent" />
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="54dp"
+                    android:gravity="center_vertical"
+                    android:visibility='@{!"10".equals(model.user.userRole)?View.VISIBLE:View.GONE}'>
+
+                    <TextView
+                        style="@style/text_content"
+                        android:text="*"
+                        android:textColor="@color/color_red" />
+
+                    <TextView
+                        style="@style/text_content"
+                        android:text="联系方式" />
+
+                    <EditText
+                        style="@style/text_content"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_marginStart="@dimen/activity_margin"
+                        android:background="@null"
+                        android:digits="0123456789"
+                        android:gravity="center_vertical|end"
+                        android:hint="请输入联系方式"
+                        android:inputType="phone"
+                        android:lines="1"
+                        android:text="@={model.user.phone}" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="54dp"
+                    android:gravity="center_vertical">
+
+                    <TextView
+                        style="@style/text_content"
+                        android:text="@{model.email}"
+                        tools:text="邮箱-" />
+
+                    <EditText
+                        style="@style/text_content"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_marginStart="@dimen/activity_margin"
+                        android:background="@null"
+                        android:gravity="center_vertical|end"
+                        android:hint="@{@string/hint_(model.email)}"
+                        android:lines="1"
+                        android:text="@={model.user.enterpriseEmail}" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="vertical"
+                    android:visibility='@{"20".equals(model.user.userRole)||"21".equals(model.user.userRole)?View.VISIBLE:View.GONE}'>
+
+                    <TextView
+                        style="@style/text_content"
+                        android:layout_height="54dp"
+                        android:gravity="center_vertical"
+                        android:text="核心技术" />
+
+                    <EditText
+                        style="@style/text_content"
+                        android:layout_width="match_parent"
+                        android:layout_height="110dp"
+                        android:background="@drawable/shape_corners_8"
+                        android:backgroundTint="#2E3138"
+                        android:gravity="top"
+                        android:hint="请输入核心技术"
+                        android:padding="@dimen/activity_margin"
+                        android:text="@={model.user.coreTechnology}" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/text_content"
+                        android:layout_height="54dp"
+                        android:gravity="center_vertical"
+                        android:text="@{model.synopsis}" />
+
+                    <EditText
+                        style="@style/text_content"
+                        android:layout_width="match_parent"
+                        android:layout_height="110dp"
+                        android:background="@drawable/shape_corners_8"
+                        android:backgroundTint="#2E3138"
+                        android:gravity="top"
+                        android:hint="@{@string/hint_(model.synopsis)}"
+                        android:padding="@dimen/activity_margin"
+                        android:text="@={model.user.synopsis}" />
+                </LinearLayout>
+
+                <Button
+                    style="@style/btn_fill"
+                    android:layout_marginStart="0dp"
+                    android:layout_marginTop="45dp"
+                    android:layout_marginEnd="0dp"
+                    android:layout_marginBottom="45dp"
+                    android:onClick="@{model::commit}"
+                    android:text="提  交" />
+            </LinearLayout>
+        </ScrollView>
+    </LinearLayout>
+</layout>

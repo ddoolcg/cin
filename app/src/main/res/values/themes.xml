@@ -1,0 +1,21 @@
+<resources>
+    <!-- Base application theme. -->
+    <style name="Theme.Android_ycjy" parent="Theme.MaterialComponents.NoActionBar">
+        <!-- Primary brand color. -->
+        <item name="colorPrimary">@color/text_gray</item>
+        <item name="colorPrimaryVariant">@color/them</item>
+        <item name="colorOnPrimary">@color/text_white</item>
+        <!-- Status bar color. -->
+        <item name="android:statusBarColor">?attr/colorPrimaryVariant</item>
+        <!-- Customize your theme here. -->
+        <item name="android:windowBackground">@color/them</item>
+    </style>
+
+    <style name="SplashTheme" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/them</item>
+        <item name="splashScreenIconSize">122dp</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_logo</item>
+        <item name="windowSplashScreenAnimationDuration">50</item>
+        <item name="postSplashScreenTheme">@android:style/Theme.NoTitleBar.Fullscreen</item>
+    </style>
+</resources>

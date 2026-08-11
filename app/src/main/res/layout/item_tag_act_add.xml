@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="item"
+            type="com.lcg.ycjy.model.item.ItemTagAct" />
+    </data>
+
+    <TextView
+        style="@style/tag_act"
+        android:layout_height="40dp"
+        android:background="@drawable/shape_corners_4_line"
+        android:drawableEnd="@drawable/ic_add_tag"
+        android:drawablePadding="4dp"
+        android:gravity="center_vertical"
+        android:onClick="@{item::click}"
+        android:text="@{item.tag.tagName}"
+        android:textColor="@color/text_white"
+        android:textSize="14sp"
+        tools:text="@string/app_name" />
+</layout>

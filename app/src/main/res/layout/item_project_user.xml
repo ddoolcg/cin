@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <import type="android.view.View" />
+
+        <variable
+            name="item"
+            type="com.lcg.ycjy.model.item.ItemProjectUser" />
+    </data>
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:onClick="@{item::click}"
+        android:paddingHorizontal="@dimen/activity_margin">
+
+        <FrameLayout
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="@drawable/shape_ring"
+            android:backgroundTint="@{item.color}">
+
+            <com.lcg.base.view.RectImageView
+                header="@{item.user.avatar}"
+                android:layout_width="46dp"
+                android:layout_height="46dp"
+                android:layout_gravity="center"
+                app:half="true" />
+
+            <ImageView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="bottom|end"
+                android:src="@{item.icon}" />
+        </FrameLayout>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="60dp"
+            android:lines="1"
+            android:text="@{item.name}"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp"
+            tools:text="@string/app_name" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentBottom="true"
+            android:layout_marginStart="60dp"
+            android:text='@{item.tip}'
+            android:textColor="#7C8594"
+            android:textSize="12sp"
+            tools:text="@string/app_name" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true"
+            android:layout_marginEnd="54dp"
+            android:text="评分"
+            android:textColor="#7C8594"
+            android:textSize="16sp"
+            android:visibility='@{"未评分".equals(item.score)?View.GONE:View.VISIBLE}' />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true"
+            android:text="@{item.score}"
+            android:textColor="#FF7070"
+            android:textSize="18sp" />
+    </RelativeLayout>
+</layout>

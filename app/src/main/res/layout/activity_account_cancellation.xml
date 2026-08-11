@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <import type="android.view.View" />
+
+        <variable
+            name="model"
+            type="com.lcg.ycjy.model.me.AccountCancellation" />
+    </data>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:fitsSystemWindows="true"
+        android:orientation="vertical"
+        tools:context=".activity.AuthorActivity">
+
+        <include
+            layout="@layout/comment_title"
+            app:title="@{model}" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginVertical="40dp"
+            android:text="@{model.tip}"
+            android:textColor="#ACB5C5"
+            android:textSize="16sp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="16dp"
+            android:layout_marginTop="24dp"
+            android:layout_marginRight="16dp"
+            android:background="@drawable/shape_corners_8"
+            android:backgroundTint="#2E3138"
+            android:gravity="top|left"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                style="@style/text_content"
+                android:text="注销账号后，以下信息将清空并且无法找回"
+                android:textSize="14sp" />
+
+            <TextView
+                style="@style/text_content"
+                android:layout_marginTop="12dp"
+                android:text="•    账户中资讯、课程、消息、等将全部清空且无法恢复"
+                android:textColor="@color/text_gray"
+                android:textSize="12sp" />
+
+            <TextView
+                style="@style/text_content"
+                android:layout_marginTop="6dp"
+                android:text="•    账户中所有信息将全部清空且无法恢复，相关权益等将视作自动放弃"
+                android:textColor="@color/text_gray"
+                android:textSize="12sp" />
+
+            <TextView
+                style="@style/text_content"
+                android:layout_marginTop="6dp"
+                android:text="•    账号个人资料和历史信息（包含昵称、头像、消息记录等）都将无法找回"
+                android:textColor="@color/text_gray"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginStart="@dimen/activity_margin"
+            android:layout_marginTop="40dp"
+            android:layout_marginEnd="@dimen/activity_margin"
+            android:layout_marginBottom="14dp"
+            android:onClick="@{model::clickRight}"
+            app:cardBackgroundColor="#373D4A"
+            app:cardCornerRadius="8dp"
+            app:cardElevation="10dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="#373D4A"
+                android:gravity="center"
+                android:text="申请注销"
+                android:textColor="#FFF1D7"
+                android:textSize="18sp" />
+        </androidx.cardview.widget.CardView>
+    </LinearLayout>
+</layout>

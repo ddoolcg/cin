@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <import type="android.graphics.Typeface" />
+
+        <variable
+            name="item"
+            type="com.lcg.ycjy.model.item.ItemRB" />
+    </data>
+
+    <RadioButton
+        style="@style/rb_tab_type"
+        android:layout_height="48dp"
+        android:checked="@{item.check}"
+        android:onCheckedChanged="@{item::checkAndCallback}"
+        android:text="@{item.content}"
+        android:textSize="@{item.check?@dimen/text_16:@dimen/text_14}"
+        android:textStyle="@{item.check?Typeface.DEFAULT_BOLD:Typeface.DEFAULT}"
+        tools:checked="true"
+        tools:text="三大"
+        tools:textSize="@dimen/text_16" />
+</layout>

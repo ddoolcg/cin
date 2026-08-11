@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <import type="android.view.View" />
+
+        <variable
+            name="model"
+            type="com.lcg.ycjy.model.category.Trade" />
+    </data>
+
+    <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <include
+            layout="@layout/comment_title"
+            app:title="@{model}" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="36dp"
+            android:gravity="center_vertical"
+            android:paddingStart="4dp"
+            android:paddingEnd="@dimen/activity_margin">
+
+            <TextView
+                style="@style/sort_order_by"
+                android:drawableEnd="@{model.sortOrderByTime==0?@drawable/ic_arrow_up_full:@drawable/ic_arrow_down_full}"
+                android:drawableTint="@{model.sortOrderByTime==0||model.sortOrderByTime==1?@color/color_yellow:@color/text_tag_normal}"
+                android:onClick="@{model::clickTime}"
+                android:text="最新"
+                android:textColor="@{model.sortOrderByTime==0||model.sortOrderByTime==1?@color/color_yellow:@color/text_tag_normal}"
+                tools:textColor="@color/color_yellow" />
+
+            <TextView
+                style="@style/sort_order_by"
+                android:drawableEnd="@{model.sortOrderByScore==0?@drawable/ic_arrow_up_full:@drawable/ic_arrow_down_full}"
+                android:drawableTint="@{model.sortOrderByScore==0||model.sortOrderByScore==1?@color/color_yellow:@color/text_tag_normal}"
+                android:onClick="@{model::clickScore}"
+                android:text='评级'
+                android:textColor="@{model.sortOrderByScore==0||model.sortOrderByScore==1?@color/color_yellow:@color/text_tag_normal}"
+                tools:textColor="@color/text_tag_normal" />
+        </LinearLayout>
+
+        <androidx.recyclerview.widget.RecyclerView
+            adapter="@{model.adapter}"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="@{model.items.empty?View.GONE:View.VISIBLE}"
+            tools:visibility="gone" />
+
+        <include
+            layout="@layout/layout_empty_tip"
+            app:drawable="@{@drawable/ic_no_data}"
+            app:empty="@{model.items.empty}"
+            app:tip="暂无数据" />
+    </LinearLayout>
+</layout>

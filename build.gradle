@@ -1,0 +1,48 @@
+// Top-level build file where you can add configuration options common to all sub-projects/modules.
+buildscript {
+    ext.kotlin_version = "1.5.31"
+    ext.gradle_version = "7.0.4"
+    ext.qandroid_version = "1.9.88"
+    ext.TINKER_VERSION = '1.9.14.25.1'
+    repositories {
+        google()
+        jcenter()
+        maven { url 'https://gitee.com/leicg/plus/raw/master/repo' }
+        // hms， 若不集成华为厂商通道，可直接跳过
+        maven { url 'https://developer.huawei.com/repo/'}
+    }
+    apply from: 'thirdparty-lib/config.gradle'
+    dependencies {
+        classpath "com.android.tools.build:gradle:$gradle_version"
+        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
+        //页面数据自动恢复存储插件
+        classpath "com.pxjy.plugin:auto-field:2.6"
+        // hms，若不集成华为厂商通道，可直接跳过
+        classpath 'com.huawei.agconnect:agcp:1.6.0.300'
+        //tinker热更新
+        classpath("com.tencent.tinker:tinker-patch-gradle-plugin:${TINKER_VERSION}") {
+            changing = TINKER_VERSION?.endsWith("-SNAPSHOT")
+            exclude group: 'com.android.tools.build', module: 'gradle'
+        }
+    }
+}
+
+allprojects {
+    repositories {
+        google()
+        jcenter()
+        maven { url 'https://jitpack.io' }
+        maven { url 'https://gitee.com/leicg/plus/raw/master/repo' }
+        maven {
+            allowInsecureProtocol = true
+            url "http://maven.aliyun.com/nexus/content/repositories/releases"
+        }
+        // hms， 若不集成华为厂商通道，可直接跳过
+        maven { url 'https://developer.huawei.com/repo/'}
+        maven { url "https://maven.aliyun.com/nexus/content/repositories/releases" }
+    }
+}
+
+task clean(type: Delete) {
+    delete rootProject.buildDir
+}

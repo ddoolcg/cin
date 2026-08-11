@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <data>
+
+        <import type="android.view.View" />
+
+        <variable
+            name="item"
+            type="com.lcg.image.ItemImagesRemovable" />
+    </data>
+
+    <ImageView
+        android:layout_width="144px"
+        android:layout_height="144px"
+        android:background="@drawable/ic_add_img"
+        android:onClick="@{item::details}" />
+</layout>

@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <import type="android.view.View" />
+
+        <variable
+            name="item"
+            type="com.lcg.ycjy.model.item.ItemClass" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="wrap_content"
+        android:layout_height="116dp"
+        android:layout_marginStart="7dp"
+        android:layout_marginEnd="7dp"
+        android:onClick="@{item::click}">
+
+        <ImageView
+            android:scaleType="fitXY"
+            android:id="@+id/iv"
+            imgNo="@{item.bean.imageInput}"
+            android:layout_width="0dp"
+            android:layout_height="76dp"
+            app:layout_constraintDimensionRatio="100:56"
+            app:layout_constraintLeft_toLeftOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:background="@color/color_yellow" />
+
+        <TextView
+            android:layout_width="23dp"
+            android:layout_height="8dp"
+            android:layout_margin="5dp"
+            android:background="@drawable/shape_corners_4"
+            android:backgroundTint="@color/color_red"
+            android:gravity="center"
+            android:text="直播中"
+            android:textColor="@color/text_white"
+            android:textSize="6sp"
+            android:visibility="@{item.bean.live==1?View.VISIBLE:View.GONE}"
+            app:layout_constraintLeft_toLeftOf="@id/iv"
+            app:layout_constraintTop_toTopOf="@id/iv" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="5dp"
+            android:text="@{item.time}"
+            android:textColor="@color/text_gray"
+            android:textSize="9sp"
+            app:layout_constraintBottom_toBottomOf="@id/iv"
+            app:layout_constraintRight_toRightOf="@id/iv" />
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="5dp"
+            android:ellipsize="end"
+            android:gravity="center_horizontal"
+            android:lines="1"
+            android:text="@{item.bean.title}"
+            android:textColor="@color/text_gray"
+            android:textSize="12sp"
+            app:layout_constraintLeft_toLeftOf="@id/iv"
+            app:layout_constraintRight_toRightOf="@id/iv"
+            app:layout_constraintTop_toBottomOf="@id/iv" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintLeft_toLeftOf="@id/iv"
+            app:layout_constraintRight_toRightOf="@id/iv">
+
+            <com.lcg.base.view.RectImageView
+                header="@{item.bean.classTeacher.imageInput}"
+                android:layout_width="15dp"
+                android:layout_height="15dp"
+                app:half="true" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="5dp"
+                android:text="@{item.bean.classTeacher.name}"
+                android:textColor="@color/text_gray"
+                android:textSize="9sp" />
+        </LinearLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

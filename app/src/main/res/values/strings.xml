@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">新型建材指南</string>
+    <string name="send_code">获取验证码</string>
+    <string name="hint_">请输入%s</string>
+</resources>

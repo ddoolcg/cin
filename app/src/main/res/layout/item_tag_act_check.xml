@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="item"
+            type="com.lcg.ycjy.model.item.ItemTagAct" />
+    </data>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="25dp"
+        android:background="@{item.check?@drawable/shape_corners_2:@drawable/shape_corners_2_line}"
+        android:button="@null"
+        android:gravity="center"
+        android:onClick="@{item::click}"
+        android:paddingStart="10dp"
+        android:paddingEnd="10dp"
+        android:text="@{item.tag.tagName}"
+        android:textColor="@{item.check?@color/text_tag_checked:@color/text_tag_normal}"
+        android:textSize="12sp"
+        tools:background="@drawable/shape_corners_2_line"
+        tools:text="aaa" />
+</layout>

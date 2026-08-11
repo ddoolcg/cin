@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <declare-styleable name="GradientRadioButton">
+        <attr name="startColor" format="color" />
+        <attr name="endColor" format="color" />
+    </declare-styleable>
+    <declare-styleable name="HoverLayout">
+        <attr name="ratio" format="string" />
+    </declare-styleable>
+    <declare-styleable name="HoverMoreTextView">
+        <attr name="tip" format="string" />
+    </declare-styleable>
+    <declare-styleable name="HierarchyBarView">
+        <!--层级,最大支持31位-->
+        <attr name="level" format="integer" />
+        <!--level+1是本级上竖线-->
+        <attr name="lineDraw" format="integer" />
+    </declare-styleable>
+    <declare-styleable name="Rect">
+        <attr name="topLeft" format="dimension" />
+        <attr name="topRight" format="dimension" />
+        <attr name="bottomLeft" format="dimension" />
+        <attr name="bottomRight" format="dimension" />
+        <attr name="rect" format="dimension" />
+        <!-- 圆 -->
+        <attr name="half" format="boolean" />
+    </declare-styleable>
+    <declare-styleable name="CircleFlowIndicator">
+        <attr name="activeColor" format="color" />
+        <attr name="inactiveColor" format="color" />
+        <attr name="radius" format="dimension" />
+        <attr name="spacing" format="dimension" />
+        <attr name="centered" format="boolean" />
+        <attr name="fadeOut" format="integer" />
+        <attr name="inactiveType">
+            <flag name="stroke" value="0" />
+            <flag name="fill" value="1" />
+        </attr>
+        <attr name="activeType">
+            <flag name="stroke" value="0" />
+            <flag name="fill" value="1" />
+        </attr>
+        <attr name="snap" format="boolean" />
+    </declare-styleable>
+    <declare-styleable name="GridRadioGroup">
+        <attr name="verticalSpace" format="dimension" />
+        <attr name="horizontalSpace" format="dimension" />
+        <attr name="numColumns" format="integer" />
+    </declare-styleable>
+    <declare-styleable name="ProgressAutoArcView">
+        <attr name="thumb" format="reference" />
+        <attr name="progress" format="integer" />
+        <attr name="max" format="integer" />
+        <attr name="progressHeight" format="integer" />
+    </declare-styleable>
+    <declare-styleable name="GSImageView">
+        <attr name="showOriginal" format="boolean" />
+    </declare-styleable>
+</resources>

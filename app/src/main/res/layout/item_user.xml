@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <import type="android.view.View" />
+
+        <variable
+            name="item"
+            type="com.lcg.ycjy.model.item.ItemUser" />
+    </data>
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:onClick="@{item::click}"
+        android:paddingHorizontal="@dimen/activity_margin">
+
+        <include
+            layout="@layout/item_user_header"
+            app:item="@{item}" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="60dp"
+            android:lines="1"
+            android:text="@{item.name}"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp"
+            tools:text="@string/app_name" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentBottom="true"
+            android:layout_marginStart="60dp"
+            android:text="@{item.tip}"
+            android:textColor="#ACB5C5"
+            android:textSize="12sp"
+            tools:text="@string/app_name" />
+
+        <TextView
+            android:layout_width="60dp"
+            android:layout_height="28dp"
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true"
+            android:background="@drawable/shape_corners_2_line"
+            android:backgroundTint="@color/btn_text"
+            android:gravity="center"
+            android:onClick="@{item::focus}"
+            android:text='@{item.focus?"已关注":"关注"}'
+            android:textColor="@color/btn_text"
+            android:textSize="14dp"
+            android:visibility="@{item.me?View.INVISIBLE:View.VISIBLE}" />
+    </RelativeLayout>
+</layout>

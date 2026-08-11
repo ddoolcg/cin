@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="item"
+            type="com.lcg.ycjy.model.item.ItemTagAct" />
+    </data>
+
+    <LinearLayout
+        style="@style/tag_act"
+        android:background="@drawable/bg_user_tags_my"
+        android:gravity="center_vertical">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@{item.tag.tagName}"
+            android:textColor="@color/text_white"
+            android:textSize="14sp"
+            tools:text="aaa" />
+
+        <ImageView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="4dp"
+            android:onClick="@{item::click}"
+            android:src="@drawable/ic_remove_tag" />
+    </LinearLayout>
+</layout>

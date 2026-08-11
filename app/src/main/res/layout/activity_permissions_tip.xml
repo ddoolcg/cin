@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/over"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#7F000000"
+    android:orientation="vertical">
+
+    <FrameLayout
+        android:id="@+id/fl"
+        android:layout_width="300dp"
+        android:layout_height="490dp"
+        android:layout_centerInParent="true"
+        android:background="#fff" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/fl"
+        android:layout_alignStart="@id/fl"
+        android:layout_alignEnd="@id/fl"
+        android:layout_alignParentBottom="true"
+        android:divider="@drawable/shape_12_empty"
+        android:gravity="center_vertical"
+        android:showDividers="middle">
+
+        <TextView
+            android:id="@+id/exit"
+            android:layout_width="0dp"
+            android:layout_height="32dp"
+            android:layout_weight="1"
+            android:background="@drawable/shape_corners_4_line"
+            android:gravity="center"
+            android:text="不同意"
+            android:textColor="@color/btn_text"
+            android:textSize="15sp" />
+
+        <TextView
+            android:id="@+id/finish"
+            android:layout_width="0dp"
+            android:layout_height="32dp"
+            android:layout_weight="1"
+            android:background="@drawable/shape_corners_4"
+            android:gravity="center"
+            android:text="同意并继续"
+            android:textColor="@color/btn_text"
+            android:textSize="15sp" />
+    </LinearLayout>
+</RelativeLayout>

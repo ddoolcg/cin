@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="item"
+            type="com.lcg.ycjy.model.item.ItemUser" />
+    </data>
+
+    <RelativeLayout
+        android:layout_width="84dp"
+        android:layout_height="72dp"
+        android:onClick="@{item::click}"
+        android:paddingHorizontal="6dp">
+
+        <FrameLayout
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_centerHorizontal="true"
+            android:background="@drawable/shape_ring"
+            android:backgroundTint="@{item.color}">
+
+            <com.lcg.base.view.RectImageView
+                header="@{item.avatar}"
+                android:layout_width="46dp"
+                android:layout_height="46dp"
+                android:layout_gravity="center"
+                app:half="true"
+                tools:src="@drawable/ic_role_more" />
+
+            <ImageView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="bottom|end"
+                android:src="@{item.icon}" />
+        </FrameLayout>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentBottom="true"
+            android:layout_centerHorizontal="true"
+            android:ellipsize="middle"
+            android:lines="1"
+            android:text="@{item.name}"
+            android:textColor="#C7CEDB"
+            android:textSize="12sp" />
+    </RelativeLayout>
+</layout>

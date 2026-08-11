@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <import type="android.view.View" />
+
+        <variable
+            name="item"
+            type="com.lcg.ycjy.model.item.ItemClass" />
+    </data>
+
+    <androidx.cardview.widget.CardView
+        android:layout_width="match_parent"
+        android:layout_height="116dp"
+        android:layout_marginHorizontal="@dimen/activity_margin"
+        android:layout_marginBottom="@dimen/activity_margin"
+        android:onClick="@{item::click}"
+        app:cardBackgroundColor="#4D5564"
+        app:cardCornerRadius="8dp">
+
+        <ImageView
+            android:scaleType="fitXY"
+            android:id="@+id/iv"
+            imgNo="@{item.bean.imageInput}"
+            android:layout_width="160dp"
+            android:layout_height="92dp"
+            android:layout_gravity="center_vertical"
+            android:layout_marginStart="12dp"
+            app:layout_constraintLeft_toLeftOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:background="@color/color_yellow" />
+
+        <TextView
+            android:layout_width="35dp"
+            android:layout_height="15dp"
+            android:layout_margin="22dp"
+            android:background="@color/color_red"
+            android:gravity="center"
+            android:text="直播中"
+            android:textColor="#FFF"
+            android:textSize="9sp"
+            android:visibility="@{item.bean.live==1?View.VISIBLE:View.GONE}"
+            app:layout_constraintLeft_toLeftOf="@id/iv"
+            app:layout_constraintTop_toTopOf="@id/iv" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="92dp"
+            android:layout_gravity="center_vertical"
+            android:layout_marginStart="184dp"
+            android:layout_marginEnd="12dp"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:lineSpacingExtra="12dp"
+                android:lines="2"
+                android:text="@{item.bean.title}"
+                android:textColor="#FFF"
+                android:textSize="16sp"
+                tools:text="aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:drawableStart="@drawable/ic_teacher"
+                android:drawablePadding="4dp"
+                android:gravity="center_vertical"
+                android:text="@{item.teacherName}"
+                android:textColor="#C7CEDB"
+                android:textSize="9sp"
+                tools:text="@string/app_name" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:drawableStart="@drawable/ic_class_hour1"
+                android:drawablePadding="4dp"
+                android:gravity="center_vertical"
+                android:text="@{item.duration}"
+                android:textColor="#C7CEDB"
+                android:textSize="9sp"
+                tools:text="@string/app_name" />
+        </LinearLayout>
+    </androidx.cardview.widget.CardView>
+</layout>

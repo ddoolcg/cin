@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="item"
+            type="com.lcg.ycjy.model.item.ItemRB" />
+    </data>
+
+    <RadioButton
+        android:layout_width="match_parent"
+        android:layout_height="36dp"
+        android:background="@drawable/bg_rb"
+        android:button="@null"
+        android:checked="@{item.check}"
+        android:gravity="center"
+        android:onCheckedChanged="@{item::checkAndCallback}"
+        android:text="@{item.content}"
+        android:textColor="@color/cb_text"
+        android:textSize="16sp"
+        tools:text="aaaaaaaaaaaaaaa" />
+</layout>

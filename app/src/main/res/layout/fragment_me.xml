@@ -1,0 +1,374 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="model"
+            type="com.lcg.ycjy.model.main.Me" />
+
+    </data>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/text_tag_checked"
+        android:orientation="vertical">
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="34dp"
+            android:onClick="@{model::clickMe}">
+
+            <TextView
+                android:id="@+id/mine_name"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="39dp"
+                android:text="@{model.name}"
+                android:textColor="@color/btn_text"
+                android:textSize="24sp"
+                android:textStyle="bold"
+                tools:text="@string/app_name" />
+
+            <TextView
+                android:id="@+id/qualifications_type"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@id/mine_name"
+                android:layout_marginLeft="39dp"
+                android:layout_marginTop="5dp"
+                android:drawablePadding="5dp"
+                android:text="@{model.certification}"
+                android:textColor="@color/btn_text"
+                android:textSize="14sp"
+                tools:text="@string/app_name" />
+
+            <FrameLayout
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:layout_marginEnd="@dimen/activity_margin"
+                android:background="@drawable/shape_ring"
+                android:backgroundTint="@{model.color}">
+
+                <com.lcg.base.view.RectImageView
+                    header="@{model.avatar}"
+                    android:layout_width="46dp"
+                    android:layout_height="46dp"
+                    android:layout_gravity="center"
+                    app:half="true" />
+
+                <ImageView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="bottom|end"
+                    android:src="@{model.icon}"
+                    android:visibility="gone" />
+            </FrameLayout>
+        </RelativeLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:layout_marginBottom="6dp"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="23dp"
+                android:gravity="center"
+                android:onClick="@{model::clickFocus}"
+                android:orientation="vertical"
+                android:paddingHorizontal="23dp">
+
+                <TextView
+                    android:id="@+id/tv_follow_number"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@{model.fucosNum}"
+                    android:textColor="@color/me_fragmen_number"
+                    android:textSize="@dimen/text_14"
+                    tools:text="0" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="关注"
+                    android:textSize="8sp" />
+
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:onClick="@{model::clickFavorite}"
+                android:orientation="vertical"
+                android:paddingHorizontal="23dp">
+
+                <TextView
+                    android:id="@+id/tv_collection_number"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@{model.collectionNum}"
+                    android:textColor="@color/me_fragmen_number"
+                    android:textSize="@dimen/text_14"
+                    tools:text="0" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="收藏"
+                    android:textSize="8sp" />
+
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:onClick="@{model::clickCourse}"
+                android:orientation="vertical"
+                android:paddingHorizontal="23dp">
+
+                <TextView
+                    android:id="@+id/tv_curriculum_number"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@{model.curriculumNum}"
+                    android:textColor="@color/me_fragmen_number"
+                    android:textSize="@dimen/text_14"
+                    tools:text="0" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="课程"
+                    android:textSize="8sp" />
+
+
+            </LinearLayout>
+        </LinearLayout>
+
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/activity_margin"
+            android:layout_marginVertical="6dp"
+            android:visibility="gone"
+            app:cardBackgroundColor="#535964"
+            app:cardCornerRadius="8dp"
+            app:cardElevation="10dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="12dp"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:text="我的项目"
+                        android:textColor="@color/me_fragment_item"
+                        android:textSize="14sp" />
+
+                    <View
+                        android:layout_width="4dp"
+                        android:layout_height="10dp"
+                        android:layout_marginLeft="5dp"
+                        android:background="@color/me_fragment_item" />
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_marginTop="12dp"
+                    android:divider="@drawable/shape_24_empty"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:showDividers="middle">
+
+                    <TextView
+                        style="@style/me_tab"
+                        android:drawableTop="@drawable/meeting_all_iv"
+                        android:onClick="@{()->model.clickProject(0)}"
+                        android:text="全部项目" />
+
+                    <TextView
+                        style="@style/me_tab"
+                        android:drawableTop="@drawable/tobe_scored"
+                        android:onClick="@{()->model.clickProject(1)}"
+                        android:text="待评分" />
+
+                    <TextView
+                        style="@style/me_tab"
+                        android:drawableTop="@drawable/scoreing"
+                        android:onClick="@{()->model.clickProject(2)}"
+                        android:text="评分中" />
+
+                    <TextView
+                        style="@style/me_tab"
+                        android:drawableTop="@drawable/end_scored"
+                        android:onClick="@{()->model.clickProject(3)}"
+                        android:text="已评分" />
+                </LinearLayout>
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/activity_margin"
+            android:layout_marginVertical="6dp"
+            android:visibility="gone"
+            app:cardBackgroundColor="#535964"
+            app:cardCornerRadius="8dp"
+            app:cardElevation="10dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="12dp"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:text="我的会议"
+                        android:textColor="@color/me_fragment_item"
+                        android:textSize="14sp" />
+
+                    <View
+                        android:layout_width="4dp"
+                        android:layout_height="10dp"
+                        android:layout_marginLeft="5dp"
+                        android:background="@color/me_fragment_item" />
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_marginTop="12dp"
+                    android:divider="@drawable/shape_24_empty"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:showDividers="middle">
+
+                    <TextView
+                        style="@style/me_tab"
+                        android:drawableTop="@drawable/meeting_all_iv"
+                        android:onClick="@{()->model.clickMeeting(0)}"
+                        android:text="全部会议" />
+
+                    <TextView
+                        style="@style/me_tab"
+                        android:drawableTop="@drawable/tobe_scored"
+                        android:onClick="@{()->model.clickMeeting(1)}"
+                        android:text="待回执" />
+
+                    <TextView
+                        style="@style/me_tab"
+                        android:drawableTop="@drawable/scoreing"
+                        android:onClick="@{()->model.clickMeeting(2)}"
+                        android:text="待参会" />
+
+                    <TextView
+                        style="@style/me_tab"
+                        android:drawableTop="@drawable/end_scored"
+                        android:onClick="@{()->model.clickMeeting(3)}"
+                        android:text="已结束" />
+                </LinearLayout>
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginVertical="6dp"
+            android:layout_marginStart="@dimen/activity_margin"
+            android:onClick="@{model::clickMessageNotification}"
+            app:cardBackgroundColor="#535964"
+            app:cardCornerRadius="8dp"
+            app:cardElevation="10dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="12dp"
+                android:drawableStart="@drawable/notice_iv"
+                android:drawableEnd="@drawable/mine_back"
+                android:drawablePadding="6dp"
+                android:text="消息通知"
+                android:textSize="14sp" />
+        </androidx.cardview.widget.CardView>
+
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginVertical="6dp"
+            android:layout_marginStart="@dimen/activity_margin"
+            android:onClick="@{model::clickSetting}"
+            app:cardBackgroundColor="#535964"
+            app:cardCornerRadius="8dp"
+            app:cardElevation="10dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="12dp"
+                android:drawableStart="@drawable/system_setting_iv"
+                android:drawableEnd="@drawable/mine_back"
+                android:drawablePadding="6dp"
+                android:text="系统设置"
+                android:textSize="14sp" />
+        </androidx.cardview.widget.CardView>
+
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginVertical="6dp"
+            android:layout_marginStart="@dimen/activity_margin"
+            android:onClick="@{model::clickAbout}"
+            app:cardBackgroundColor="#535964"
+            app:cardCornerRadius="8dp"
+            app:cardElevation="10dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="12dp"
+                android:drawableStart="@drawable/about_iv"
+                android:drawableEnd="@drawable/mine_back"
+                android:drawablePadding="6dp"
+                android:text="关于"
+                android:textSize="14sp" />
+        </androidx.cardview.widget.CardView>
+    </LinearLayout>
+</layout>

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <import type="android.view.View" />
+
+        <variable
+            name="tip"
+            type="String" />
+
+        <variable
+            name="empty"
+            type="Boolean" />
+
+        <variable
+            name="drawable"
+            type="android.graphics.drawable.Drawable" />
+    </data>
+
+    <LinearLayout
+        android:id="@+id/ll_empty_layout"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:visibility="@{empty ? View.VISIBLE : View.GONE, default=gone}"
+        tools:visibility="visible">
+
+        <ImageView
+            android:id="@+id/iv_empty_drawable"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:src="@{drawable}"
+            tools:src="@drawable/ic_no_data" />
+
+        <TextView
+            android:id="@+id/tv_empty_tip"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="32dp"
+            android:layout_marginTop="12dp"
+            android:layout_marginRight="32dp"
+            android:gravity="center"
+            android:lineSpacingExtra="6dp"
+            android:textColor="#ACB5C5"
+            android:textSize="14sp"
+            app:html="@{tip}"
+            tools:text="暂无数据" />
+    </LinearLayout>
+</layout>

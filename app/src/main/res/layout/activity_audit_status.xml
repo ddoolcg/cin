@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <import type="android.view.View" />
+
+        <variable
+            name="model"
+            type="com.lcg.ycjy.model.AuditStatus" />
+    </data>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:fitsSystemWindows="true"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        tools:context=".activity.AuthorActivity">
+
+        <include
+            layout="@layout/comment_title"
+            app:title="@{model}" />
+
+        <ImageView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="60dp"
+            android:layout_marginBottom="25dp"
+            android:src="@{model.refuse?@drawable/ic_audit_status_refused:@drawable/ic_audit_status_doing}"
+            tools:src="@drawable/ic_audit_status_refused" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@{model.redTip}"
+            android:textColor="@color/color_red"
+            android:textSize="14sp"
+            android:visibility="@{model.refuse?View.VISIBLE:View.GONE}"
+            tools:text="@string/app_name" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:gravity="center"
+            android:maxWidth="215dp"
+            android:text="@{model.tip}"
+            android:textColor="@color/text_gray"
+            android:textSize="14sp"
+            tools:text="@string/app_name" />
+
+        <TextView
+            android:id="@+id/btn"
+            android:layout_width="150dp"
+            android:layout_height="36dp"
+            android:layout_marginTop="60dp"
+            android:background="@drawable/bg_user_tags_my"
+            android:gravity="center"
+            android:onClick="@{model::clickRight}"
+            android:text='@{model.refuse?"重新提交":"查看信息"}'
+            android:textColor="@color/btn_text"
+            android:textSize="16sp"
+            tools:text="认 证" />
+    </LinearLayout>
+</layout>

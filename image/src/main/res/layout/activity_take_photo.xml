@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data />
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#000000">
+
+        <androidx.camera.view.PreviewView
+            android:id="@+id/pv"
+            android:layout_width="0px"
+            android:layout_height="0px"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintDimensionRatio="9:16"
+            app:layout_constraintLeft_toLeftOf="parent"
+            app:layout_constraintRight_toRightOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <ImageView
+            android:id="@+id/iv"
+            android:layout_width="0px"
+            android:layout_height="0px"
+            app:layout_constraintBottom_toBottomOf="@id/pv"
+            app:layout_constraintLeft_toLeftOf="@id/pv"
+            app:layout_constraintRight_toRightOf="@id/pv"
+            app:layout_constraintTop_toTopOf="@id/pv" />
+
+        <ImageView
+            android:id="@+id/take"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="40px"
+            android:padding="40px"
+            android:src="@drawable/ic_add_img_take_photo"
+            app:layout_constraintBottom_toBottomOf="@id/pv"
+            app:layout_constraintLeft_toLeftOf="@id/pv"
+            app:layout_constraintRight_toRightOf="@id/pv" />
+
+        <ImageView
+            android:id="@+id/cancel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="40px"
+            android:padding="40px"
+            android:src="@drawable/ic_add_img_cancel"
+            android:visibility="gone"
+            app:layout_constraintBottom_toBottomOf="@id/pv"
+            app:layout_constraintLeft_toLeftOf="@id/pv"
+            tools:visibility="visible" />
+
+        <ImageView
+            android:id="@+id/ok"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="40px"
+            android:padding="40px"
+            android:src="@drawable/ic_add_img_ok"
+            android:visibility="gone"
+            app:layout_constraintBottom_toBottomOf="@id/pv"
+            app:layout_constraintRight_toRightOf="@id/pv"
+            tools:visibility="visible" />
+
+        <ImageView
+            android:id="@+id/finish"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="40px"
+            android:padding="40px"
+            android:src="@drawable/ic_add_img_finish"
+            app:layout_constraintLeft_toLeftOf="@id/pv"
+            app:layout_constraintTop_toTopOf="@id/pv" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

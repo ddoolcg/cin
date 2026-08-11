@@ -1,0 +1,284 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <import type="android.view.View" />
+
+        <variable
+            name="model"
+            type="com.lcg.ycjy.model.detail.ProductDetail" />
+    </data>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:fitsSystemWindows="true"
+        android:orientation="vertical"
+        android:showDividers="middle"
+        tools:context=".activity.AuthorActivity">
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="44dp"
+                android:drawableStart="@drawable/ic_back"
+                android:drawablePadding="6dp"
+                android:onClick="@{model::clickLeft}"
+                android:paddingStart="@dimen/activity_margin" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:gravity="center"
+                android:text="@{model.titleText}"
+                android:textColor="@color/text_white"
+                android:textSize="18sp"
+                tools:text="demo" />
+
+            <ImageView
+                android:layout_width="wrap_content"
+                android:layout_height="44dp"
+                android:layout_alignParentEnd="true"
+                android:layout_marginEnd="48dp"
+                android:onClick="@{model::clickRight}"
+                android:paddingStart="@dimen/activity_margin"
+                android:paddingEnd="8dp"
+                android:src="@{model.favorite?@drawable/ic_favorite:@drawable/ic_favorite_border,default=@drawable/ic_favorite_border}" />
+
+            <ImageView
+                android:layout_width="wrap_content"
+                android:layout_height="44dp"
+                android:layout_alignParentEnd="true"
+                android:onClick="@{model::share}"
+                android:paddingStart="8dp"
+                android:paddingEnd="@dimen/activity_margin"
+                android:src="@drawable/ic_share" />
+        </RelativeLayout>
+
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <LinearLayout
+                android:id="@+id/content"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="#FFF">
+
+                    <androidx.viewpager.widget.ViewPager
+                        android:id="@+id/vp"
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        app:layout_constraintDimensionRatio="100:65"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <com.lcg.base.view.CircleFlowIndicator
+                        android:id="@+id/cfi"
+                        style="@style/cfi_view"
+                        android:layout_margin="@dimen/activity_margin"
+                        app:layout_constraintBottom_toBottomOf="@id/vp"
+                        app:layout_constraintLeft_toLeftOf="@id/vp"
+                        app:layout_constraintRight_toRightOf="@id/vp" />
+
+                    <ImageView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="20dp"
+                        android:src="@drawable/ic_double_flag"
+                        android:visibility="@{model.doubleFlag?View.VISIBLE:View.GONE}"
+                        app:layout_constraintBottom_toBottomOf="@id/vp"
+                        app:layout_constraintRight_toRightOf="parent" />
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <TextView
+                    style="@style/text_content"
+                    android:layout_margin="@dimen/activity_margin"
+                    android:text="@{model.product.storeName}"
+                    tools:text="asdasdasdasdas" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="12dp"
+                    android:layout_marginTop="4dp"
+                    android:background="#434954" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/activity_margin"
+                    android:layout_marginTop="@dimen/activity_margin">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="产品类别："
+                        android:textColor="@color/text_white"
+                        android:textSize="16sp" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/activity_margin"
+                        android:gravity="end"
+                        android:hint="/"
+                        android:text="@{model.cateName}"
+                        android:textColor="@color/text_white"
+                        android:textColorHint="@color/text_white"
+                        android:textSize="16sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/activity_margin"
+                    android:layout_marginTop="@dimen/activity_margin">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="产品品牌："
+                        android:textColor="@color/text_white"
+                        android:textSize="16sp" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/activity_margin"
+                        android:gravity="end"
+                        android:hint="/"
+                        android:text="@{model.product.brand}"
+                        android:textColor="@color/text_white"
+                        android:textColorHint="@color/text_white"
+                        android:textSize="16sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/activity_margin"
+                    android:layout_marginTop="@dimen/activity_margin">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="产品参数："
+                        android:textColor="@color/text_white"
+                        android:textSize="16sp" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/activity_margin"
+                        android:gravity="end"
+                        android:hint="/"
+                        android:text="@{model.product.specification}"
+                        android:textColor="@color/text_white"
+                        android:textColorHint="@color/text_white"
+                        android:textSize="16sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/activity_margin">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="产品仓储："
+                        android:textColor="@color/text_white"
+                        android:textSize="16sp" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/activity_margin"
+                        android:gravity="end"
+                        android:hint="/"
+                        android:text="@{model.product.address}"
+                        android:textColor="@color/text_white"
+                        android:textColorHint="@color/text_white"
+                        android:textSize="16sp" />
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="12dp"
+                    android:layout_marginTop="4dp"
+                    android:background="#434954" />
+
+                <TextView
+                    style="@style/text_content"
+                    android:layout_margin="@dimen/activity_margin"
+                    android:text="技术特点" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/activity_margin"
+                    android:layout_marginTop="-2dp"
+                    android:layout_marginBottom="@dimen/activity_margin"
+                    android:hint="暂无"
+                    android:text="@{model.product.technicalFeature}"
+                    android:textColor="@color/text_gray"
+                    android:textColorHint="@color/text_gray"
+                    android:textSize="15sp"
+                    tools:text="sdasdasd" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="12dp"
+                    android:layout_marginTop="4dp"
+                    android:background="#434954" />
+
+                <TextView
+                    style="@style/text_content"
+                    android:layout_margin="@dimen/activity_margin"
+                    android:text="产品描述" />
+
+                <WebView
+                    html="@{model.product.productDetail}"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/activity_margin"
+                    android:layout_marginTop="-2dp"
+                    android:layout_marginBottom="@dimen/activity_margin"
+                    tools:ignore="WebViewLayout" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="12dp"
+                    android:layout_marginTop="4dp"
+                    android:background="#434954"
+                    android:visibility="@{model.projects.empty?View.GONE:View.VISIBLE}" />
+
+                <TextView
+                    style="@style/text_content"
+                    android:layout_marginHorizontal="@dimen/activity_margin"
+                    android:layout_marginTop="@dimen/activity_margin"
+                    android:text="项目案例"
+                    android:visibility="@{model.projects.empty?View.GONE:View.VISIBLE}" />
+
+                <LinearLayout
+                    items="@{model.projects}"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/activity_margin"
+                    android:orientation="vertical" />
+            </LinearLayout>
+        </ScrollView>
+    </LinearLayout>
+</layout>

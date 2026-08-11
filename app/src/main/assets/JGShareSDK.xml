@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<DevInfor>
+    <!-- 如果不需要支持某平台，可缺省该平台的配置-->
+<!--    <SinaWeibo AppKey="新浪微博的AppKey" AppSecret="新浪微博ppSecret" RedirectUrl="微博开放平台填写的授权回调页" />-->
+
+    <QQ AppId="102016580" AppKey="1wdApHUTDixxiFYb" />
+
+    <Wechat AppId="wxf5def1bd57fe799c" AppSecret="6902d027873822ee8ae35b60e5b13294" />
+
+<!--    <Facebook AppId="facebook 的 appId" AppName="facebook 后台填写的名称" />-->
+
+<!--    <Twitter ConsumerKey="twitter 的 ConsumerKey" ConsumerSecret="twitter 的 ConsumerSecret" />-->
+
+    <!-- 趣聊平台appkey的申请， 请查看入门指南的第三方平台申请文档 -->
+<!--    <JChatPro auth="申请后的 appkey" />-->
+
+</DevInfor>

@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <import type="android.view.View" />
+
+        <variable
+            name="model"
+            type="com.lcg.ycjy.model.detail.UserInfo" />
+    </data>
+    <!--简介-->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/activity_margin"
+            android:layout_marginTop="@dimen/activity_margin"
+            android:text="企业信息"
+            android:textColor="#ACB5C5"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <include
+            layout="@layout/item_user_info_detail"
+            app:hint='@{"行业分类"}'
+            app:text='@{model.info.userEnterpriseResponse.industryCategoryName}' />
+
+        <include
+            layout="@layout/item_user_info_detail"
+            app:hint='@{"企业性质"}'
+            app:text='@{model.info.userEnterpriseResponse.enterpriseNature}' />
+
+        <include
+            layout="@layout/item_user_info_detail"
+            app:hint='@{"联系人"}'
+            app:text='@{model.info.userEnterpriseResponse.linkmanName+"   "+model.info.userEnterpriseResponse.linkmanPhone}' />
+
+        <include
+            layout="@layout/item_user_info_detail"
+            app:hint='@{"业务员"}'
+            app:text='@{model.info.userEnterpriseResponse.salesmanName+"   "+model.info.userEnterpriseResponse.salesmanPhone}' />
+
+        <include
+            layout="@layout/item_user_info_detail"
+            app:hint='@{"技术员"}'
+            app:text='@{model.info.userEnterpriseResponse.technicianName+"   "+model.info.userEnterpriseResponse.technicianPhone}' />
+
+        <include
+            layout="@layout/item_user_info_detail"
+            app:hint='@{"企业邮箱"}'
+            app:text='@{model.info.userEnterpriseResponse.enterpriseEmail}' />
+
+        <include
+            layout="@layout/item_user_info_detail"
+            app:hint='@{"备案单位"}'
+            app:text='@{model.info.userEnterpriseResponse.recordUnit}' />
+
+        <include
+            layout="@layout/item_user_info_detail"
+            app:hint='@{"服务范围"}'
+            app:text='@{model.info.userEnterpriseResponse.serviceScope}' />
+
+        <View
+            style="@style/view_line_content"
+            android:layout_marginTop="14dp" />
+
+        <include
+            layout="@layout/item_user_info_detail"
+            app:hint='@{"经营地址"}'
+            app:text='@{model.info.userEnterpriseResponse.businessAddress}' />
+
+        <View
+            style="@style/view_line_content"
+            android:layout_marginTop="14dp" />
+
+        <include
+            layout="@layout/item_user_info_detail"
+            app:hint='@{"主营业务"}'
+            app:text='@{model.info.userEnterpriseResponse.mainBusiness}' />
+
+        <View
+            style="@style/view_line_content"
+            android:layout_marginTop="14dp" />
+
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="12dp"
+            android:background="#434954"
+            android:visibility="@{model.coreTechnology.empty?View.GONE:View.VISIBLE}" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/activity_margin"
+            android:layout_marginTop="@dimen/activity_margin"
+            android:text="业务信息"
+            android:textColor="#ACB5C5"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <include
+            layout="@layout/item_user_info_detail"
+            app:hint='@{"业务类型"}'
+            app:text='@{model.info.userEnterpriseResponse.businessTypeValue}' />
+
+        <include
+            layout="@layout/item_user_info_detail"
+            app:hint='@{"年营业额"}'
+            app:text='@{model.info.userEnterpriseResponse.yearlyTurnover+"万元"}' />
+
+        <include
+            layout="@layout/item_user_info_detail"
+            app:hint='@{"工人人数"}'
+            app:text='@{model.info.userEnterpriseResponse.staffNumber+"人"}' />
+
+        <include
+            layout="@layout/item_user_info_detail"
+            app:hint='@{"服务地区"}'
+            app:text='@{model.info.userEnterpriseResponse.serviceAreaName}' />
+
+        <include
+            layout="@layout/item_user_info_detail"
+            app:hint='@{"经营模式"}'
+            app:text='@{model.info.userEnterpriseResponse.businessModelValue}' />
+
+        <include
+            layout="@layout/item_user_info_detail"
+            app:hint='@{"年生产能力"}'
+            app:text='@{model.info.userEnterpriseResponse.yearlyCapacity}' />
+
+        <include
+            layout="@layout/item_user_info_detail"
+            app:hint='@{"厂房面积"}'
+            app:text='@{model.info.userEnterpriseResponse.plantArea}' />
+
+        <include
+            layout="@layout/item_user_info_detail"
+            app:hint='@{"厂房性质"}'
+            app:text='@{model.info.userEnterpriseResponse.plantNatureValue}' />
+
+        <View
+            style="@style/view_line_content"
+            android:layout_marginTop="14dp" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="12dp"
+            android:background="#434954" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/activity_margin"
+            android:layout_marginTop="@dimen/activity_margin"
+            android:text="核心技术"
+            android:textColor="#ACB5C5"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <WebView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/activity_margin"
+            android:layout_marginVertical="14dp"
+            app:html="@{model.info.userEnterpriseResponse.technicalCore}"
+            tools:ignore="WebViewLayout" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="12dp"
+            android:background="#434954" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/activity_margin"
+            android:layout_marginTop="@dimen/activity_margin"
+            android:text="企业简介"
+            android:textColor="#ACB5C5"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <WebView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/activity_margin"
+            android:layout_marginTop="14dp"
+            android:layout_marginBottom="30dp"
+            app:html="@{model.info.userEnterpriseResponse.synopsis}"
+            tools:ignore="WebViewLayout" />
+    </LinearLayout>
+</layout>

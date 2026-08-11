@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <import type="android.view.View" />
+
+        <variable
+            name="model"
+            type="com.lcg.ycjy.model.category.Product" />
+    </data>
+
+    <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <include
+            layout="@layout/comment_title"
+            app:title="@{model}" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="36dp"
+            android:gravity="center_vertical"
+            android:paddingHorizontal="4dp">
+
+            <TextView
+                style="@style/sort_order_by"
+                android:drawableEnd="@{model.sortOrderByTime==0?@drawable/ic_arrow_up_full:@drawable/ic_arrow_down_full}"
+                android:drawableTint="@{model.sortOrderByTime==0||model.sortOrderByTime==1?@color/color_yellow:@color/text_tag_normal}"
+                android:onClick="@{model::clickTime}"
+                android:text="最新"
+                android:textColor="@{model.sortOrderByTime==0||model.sortOrderByTime==1?@color/color_yellow:@color/text_tag_normal}"
+                tools:textColor="@color/text_tag_normal" />
+
+            <CheckBox
+                style="@style/sort_order_by"
+                android:background="@null"
+                android:button="@null"
+                android:checked="@={model.doubleFlag}"
+                android:text="双认" />
+
+            <View style="@style/view_scale" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:drawableStart="@drawable/ic_more"
+                android:drawablePadding="6dp"
+                android:gravity="center_vertical"
+                android:onClick="@{()->model.setShowTags(!model.showTags)}"
+                android:paddingHorizontal="@dimen/activity_margin"
+                android:text="@{model.currentTag.tagName}"
+                android:textColor="@color/rb_category_text_reverse"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <androidx.recyclerview.widget.RecyclerView
+                adapter="@{model.adapter}"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                tools:visibility="gone" />
+
+            <include
+                layout="@layout/layout_empty_tip"
+                app:drawable="@{@drawable/ic_no_data}"
+                app:empty="@{model.items.empty}"
+                app:tip="暂无数据" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:onClick="@{model::clickRight}"
+                android:orientation="vertical"
+                android:visibility="@{model.showTags?View.VISIBLE:View.GONE}">
+
+                <com.lcg.base.view.GridRadioGroup
+                    items="@{model.tags}"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="#474D58"
+                    android:padding="@dimen/activity_margin"
+                    app:horizontalSpace="@dimen/activity_margin"
+                    app:verticalSpace="@dimen/activity_margin" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="#7F000000"
+                    android:onClick="@{()->model.setShowTags(false)}" />
+            </LinearLayout>
+        </FrameLayout>
+    </LinearLayout>
+</layout>

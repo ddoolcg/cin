@@ -1,0 +1,290 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <import type="android.view.View" />
+
+        <variable
+            name="model"
+            type="com.lcg.ycjy.model.detail.UserInfo" />
+    </data>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#474D58">
+
+        <ScrollView
+            android:id="@+id/sv"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <com.lcg.base.view.GSImageView
+                    android:id="@+id/iv"
+                    header="@{model.info.avatar}"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:background="@color/them"
+                    app:layout_constraintDimensionRatio="1:1"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:showOriginal="false"
+                    tools:src="@drawable/ic_double_flag" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="204dp"
+                    android:background="#474D58"
+                    android:orientation="vertical"
+                    app:layout_constraintTop_toTopOf="parent">
+
+                    <TextView
+                        android:layout_width="60dp"
+                        android:layout_height="26dp"
+                        android:layout_gravity="center_horizontal"
+                        android:layout_marginStart="130dp"
+                        android:layout_marginTop="13dp"
+                        android:layout_marginBottom="10dp"
+                        android:background="@{model.love?0:@color/color_yellow}"
+                        android:gravity="center"
+                        android:onClick="@{model::clickLove}"
+                        android:text='@{model.love?"已关注":"关注"}'
+                        android:textColor="@{model.love?@color/color_yellow:@color/them}"
+                        android:textSize="14sp"
+                        android:visibility="@{model.showFocus?View.VISIBLE:View.INVISIBLE}"
+                        tools:text="关注" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="60dp"
+                            android:layout_marginEnd="12dp"
+                            android:text="@{model.name}"
+                            android:textColor="@color/color_yellow"
+                            android:textSize="18sp"
+                            android:textStyle="bold"
+                            tools:text="@string/app_name" />
+
+                        <TextView
+                            android:layout_width="48dp"
+                            android:layout_height="18dp"
+                            android:background="@color/text_hint"
+                            android:gravity="center"
+                            android:hint="未认证"
+                            android:text="@{model.info.auditStatusValue}"
+                            android:textColor="@color/text_tag_normal"
+                            android:textColorHint="@color/text_tag_normal"
+                            android:textSize="12sp"
+                            android:visibility='@{"20".equals(model.userRole)||"21".equals(model.userRole)?View.VISIBLE:View.INVISIBLE}' />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center_horizontal"
+                        android:layout_marginTop="8dp"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:drawableStart="@{!model.person?@drawable/ic_level:null}"
+                            android:drawablePadding="3dp"
+                            android:hint="暂无"
+                            android:text="@{model.enterpriseText}"
+                            android:textColor="#C7CEDB"
+                            android:textColorHint="#C7CEDB"
+                            android:textSize="12sp"
+                            tools:text="@string/app_name" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginLeft="16dp"
+                            android:drawableStart="@drawable/icon_information"
+                            android:drawablePadding="3dp"
+                            android:hint="暂无"
+                            android:text="@{model.certificationText}"
+                            android:textColor="#C7CEDB"
+                            android:textColorHint="#C7CEDB"
+                            android:textSize="12sp"
+                            tools:text="@string/app_name" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginLeft="16dp"
+                            android:text="@{model.loveCount}"
+                            android:textColor="#C7CEDB"
+                            android:textSize="12sp"
+                            tools:text="@string/app_name" />
+                    </LinearLayout>
+
+                    <HorizontalScrollView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/activity_margin"
+                        android:scrollbars="none">
+
+                        <RadioGroup
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:checkedButton="@={model.checkId}"
+                            android:orientation="horizontal">
+
+                            <RadioButton
+                                android:id="@+id/info"
+                                style="@style/tab_user_info"
+                                android:text="简介"
+                                android:visibility='@{model.admin?View.GONE:View.VISIBLE}' />
+
+                            <RadioButton
+                                android:id="@+id/gg"
+                                style="@style/tab_user_info"
+                                android:text="公告"
+                                android:visibility='@{!model.person||model.admin?View.VISIBLE:View.GONE}' />
+
+                            <RadioButton
+                                android:id="@+id/zx"
+                                style="@style/tab_user_info"
+                                android:text="资讯"
+                                android:visibility='@{!model.person||model.admin?View.VISIBLE:View.GONE}' />
+
+                            <RadioButton
+                                android:id="@+id/project"
+                                style="@style/tab_user_info"
+                                android:text="项目"
+                                android:visibility='@{model.JG||model.admin?View.GONE:View.VISIBLE}' />
+
+                            <RadioButton
+                                android:id="@+id/product"
+                                style="@style/tab_user_info"
+                                android:text="产品"
+                                android:visibility='@{model.enterprise?View.VISIBLE:View.GONE}' />
+
+                            <RadioButton
+                                android:id="@+id/jxs"
+                                style="@style/tab_user_info"
+                                android:text="经销商"
+                                android:visibility='@{model.enterprise?View.VISIBLE:View.GONE}' />
+                        </RadioGroup>
+                    </HorizontalScrollView>
+
+                    <View style="@style/view_line_content" />
+                    <!--简介-->
+                    <FrameLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:visibility="@{info.checked?View.VISIBLE:View.GONE}">
+
+                        <ViewStub
+                            android:id="@+id/vs"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            app:model="@{model}" />
+                    </FrameLayout>
+
+                    <!--列表-->
+                    <LinearLayout
+                        items="@{model.items}"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:minHeight="100dp"
+                        android:orientation="vertical"
+                        android:paddingVertical="8dp"
+                        android:visibility="@{info.checked?View.GONE:View.VISIBLE}" />
+
+                    <include
+                        layout="@layout/layout_empty_tip"
+                        app:drawable="@{@drawable/ic_no_data}"
+                        app:empty="@{model.items.empty}"
+                        app:tip='@{"暂无数据"}' />
+                </LinearLayout>
+                <!--头像-->
+                <FrameLayout
+                    android:layout_width="80dp"
+                    android:layout_height="80dp"
+                    android:layout_marginTop="166dp"
+                    android:background="@drawable/shape_ring"
+                    android:backgroundTint="@{model.color}"
+                    app:layout_constraintLeft_toLeftOf="parent"
+                    app:layout_constraintRight_toRightOf="parent"
+                    app:layout_constraintTop_toTopOf="parent">
+
+                    <View
+                        android:layout_width="76dp"
+                        android:layout_height="76dp"
+                        android:layout_gravity="center"
+                        android:background="@drawable/shape_oval"
+                        android:backgroundTint="@color/text_gray_9" />
+
+                    <com.lcg.base.view.RectImageView
+                        header="@{model.info.avatar}"
+                        android:layout_width="76dp"
+                        android:layout_height="76dp"
+                        android:layout_gravity="center"
+                        app:half="true" />
+
+                    <ImageView
+                        android:layout_width="25dp"
+                        android:layout_height="25dp"
+                        android:layout_gravity="bottom|end"
+                        android:src="@{model.icon}"
+                        tools:src="@drawable/ic_role_cgjz" />
+                </FrameLayout>
+            </androidx.constraintlayout.widget.ConstraintLayout>
+        </ScrollView>
+
+        <RelativeLayout
+            android:id="@+id/title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:clipToPadding="false"
+            android:fitsSystemWindows="true"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="44dp"
+                android:drawableStart="@drawable/ic_back"
+                android:drawablePadding="6dp"
+                android:onClick="@{model::clickLeft}"
+                android:paddingStart="@dimen/activity_margin" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:layout_marginHorizontal="50dp"
+                android:ellipsize="end"
+                android:gravity="center"
+                android:lines="1"
+                android:text="@{model.titleText}"
+                android:textColor="@color/text_white"
+                android:textSize="18sp"
+                tools:text="demo" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="44dp"
+                android:layout_alignParentEnd="true"
+                android:drawableEnd="@drawable/ic_more"
+                android:gravity="center_vertical"
+                android:onClick="@{model::clickRight}"
+                android:paddingStart="@dimen/activity_margin"
+                android:paddingEnd="@dimen/activity_margin"
+                android:visibility="@{model.me==true?View.VISIBLE:View.GONE}" />
+        </RelativeLayout>
+    </FrameLayout>
+</layout>

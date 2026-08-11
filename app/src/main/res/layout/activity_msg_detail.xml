@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <import type="android.view.View" />
+
+        <variable
+            name="model"
+            type="com.lcg.ycjy.model.detail.MsgDetail" />
+    </data>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/them"
+        android:clipToPadding="false"
+        android:fitsSystemWindows="true"
+        android:orientation="vertical"
+        android:showDividers="middle"
+        tools:context=".activity.AuthorActivity">
+
+        <include
+            layout="@layout/comment_title"
+            app:title="@{model}" />
+
+        <androidx.core.widget.NestedScrollView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/activity_margin"
+                    android:background="@drawable/shape_corners_8"
+                    android:backgroundTint="#2E3138"
+                    android:orientation="vertical"
+                    android:padding="@dimen/activity_margin">
+
+                    <com.lcg.base.view.RectImageView
+                        imgNo="@{model.img}"
+                        android:layout_width="267dp"
+                        android:layout_height="139dp"
+                        android:layout_gravity="center_horizontal"
+                        android:layout_marginBottom="10dp"
+                        android:scaleType="fitXY"
+                        android:visibility="@{model.img.empty?View.GONE:View.VISIBLE}"
+                        app:ratio="11dp"
+                        tools:background="@color/text_white" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@{model.title}"
+                        android:textColor="@color/color_yellow"
+                        android:textSize="18sp"
+                        tools:text="@string/app_name" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/activity_margin"
+                    android:background="@drawable/shape_corners_8"
+                    android:backgroundTint="#2E3138"
+                    android:orientation="vertical"
+                    android:paddingBottom="12dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:visibility="@{model.meet==null?View.GONE:View.VISIBLE}">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginHorizontal="@dimen/activity_margin"
+                            android:layout_marginTop="14dp">
+
+                            <TextView
+                                style="@style/text_content"
+                                android:text="会议开始时间" />
+
+                            <TextView
+                                style="@style/text_content"
+                                android:layout_width="match_parent"
+                                android:layout_marginStart="@dimen/activity_margin"
+                                android:gravity="end"
+                                android:hint="/"
+                                android:text="@{model.meet.beginTime}"
+                                android:textColorHint="@color/text_white" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginHorizontal="@dimen/activity_margin"
+                            android:layout_marginTop="14dp">
+
+                            <TextView
+                                style="@style/text_content"
+                                android:text="会议结束时间" />
+
+                            <TextView
+                                style="@style/text_content"
+                                android:layout_width="match_parent"
+                                android:layout_marginStart="@dimen/activity_margin"
+                                android:gravity="end"
+                                android:hint="/"
+                                android:text="@{model.meet.endTime}"
+                                android:textColorHint="@color/text_white" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginHorizontal="@dimen/activity_margin"
+                            android:layout_marginTop="14dp">
+
+                            <TextView
+                                style="@style/text_content"
+                                android:text="会议地点" />
+
+                            <TextView
+                                style="@style/text_content"
+                                android:layout_width="match_parent"
+                                android:layout_marginStart="@dimen/activity_margin"
+                                android:gravity="end"
+                                android:hint="/"
+                                android:text="@{model.meet.address}"
+                                android:textColorHint="@color/text_white" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <TextView
+                        style="@style/text_content"
+                        android:layout_marginStart="@dimen/activity_margin"
+                        android:layout_marginTop="14dp"
+                        android:text='@{model.meet==null?"消息内容":"会议内容"}'
+                        tools:text="消息内容" />
+
+                    <WebView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginHorizontal="@dimen/activity_margin"
+                        android:layout_marginVertical="12dp"
+                        app:html="@{model.content}"
+                        tools:ignore="WebViewLayout" />
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/activity_margin"
+                    android:layout_marginTop="@dimen/activity_margin"
+                    android:layout_marginBottom="5dp"
+                    android:text="*注：为了主办方更好的安排会议，请您务必填写"
+                    android:textColor="@color/color_red"
+                    android:textSize="14sp"
+                    android:visibility="@{model.meet==null||!model.attend?View.GONE:View.VISIBLE}" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/activity_margin"
+                    android:layout_marginBottom="@dimen/activity_margin"
+                    android:background="@drawable/shape_corners_8"
+                    android:backgroundTint="#2E3138"
+                    android:orientation="vertical"
+                    android:visibility="@{model.meet==null||!model.attend?View.GONE:View.VISIBLE}">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginHorizontal="@dimen/activity_margin"
+                        android:layout_marginTop="14dp">
+
+                        <TextView
+                            style="@style/text_content"
+                            android:text="参会人数" />
+
+                        <EditText
+                            style="@style/text_content"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_marginStart="@dimen/activity_margin"
+                            android:background="@null"
+                            android:digits="0123456789"
+                            android:gravity="center_vertical|end"
+                            android:hint="请输入参会人数"
+                            android:inputType="number"
+                            android:lines="1"
+                            android:maxLength="4"
+                            android:selectAllOnFocus="true"
+                            android:text="@={model.num}" />
+                    </LinearLayout>
+
+                    <TextView
+                        style="@style/text_content"
+                        android:layout_marginStart="@dimen/activity_margin"
+                        android:layout_marginTop="14dp"
+                        android:gravity="center_vertical"
+                        android:text="备注信息" />
+
+                    <EditText
+                        style="@style/text_content"
+                        android:layout_width="match_parent"
+                        android:layout_height="110dp"
+                        android:layout_marginHorizontal="@dimen/activity_margin"
+                        android:layout_marginTop="10dp"
+                        android:layout_marginBottom="14dp"
+                        android:background="@null"
+                        android:gravity="top"
+                        android:hint="请输入备注信息"
+                        android:text="@={model.comment}" />
+                </LinearLayout>
+            </LinearLayout>
+        </androidx.core.widget.NestedScrollView>
+
+        <TextView
+            android:layout_width="94dp"
+            android:layout_height="27dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_margin="23dp"
+            android:background="@drawable/shape_corners_4"
+            android:backgroundTint="@color/btn_text"
+            android:enabled="@{model.attend}"
+            android:gravity="center"
+            android:onClick="@{model::clickRight}"
+            android:text='@{model.attend?"回执":"已参会"}'
+            android:textColor="#474D58"
+            android:textSize="16sp"
+            android:visibility="@{model.meet==null?View.GONE:View.VISIBLE}"
+            tools:enabled="false"
+            tools:text="已参会" />
+    </LinearLayout>
+</layout>

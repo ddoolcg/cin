@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="them">#FF3C424C</color>
+    <color name="text_white">#FFC7CEDB</color>
+    <color name="text_gray">#FF7C8594</color>
+    <color name="text_hint">#FF5B626E</color>
+    <color name="color_red">#FFFF7070</color>
+    <color name="color_yellow">#FFFFF1D7</color>
+    <color name="text_tag_normal">#FFACB5C5</color>
+    <color name="text_tag_checked">#FF474D58</color>
+    <color name="me_fragment_item">#FFE3CC</color>
+    <color name="me_fragmen_number">#FFE3CC</color>
+
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="text_gray">#7F333333</color>
+    <color name="text_gray_9">#FF999999</color>
+    <color name="text_white">#FFFFFFFF</color>
+    <color name="color_orange">#FFFF8800</color>
+</resources>

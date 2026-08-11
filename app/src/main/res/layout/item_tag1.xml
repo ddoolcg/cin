@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <data>
+
+        <variable
+            name="item"
+            type="com.lcg.ycjy.model.item.ItemTag" />
+    </data>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="18dp"
+        android:background="@drawable/shape_corners_4_line"
+        android:backgroundTint="#FF7F7F7F"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="10dp"
+        android:text="@{item.content}"
+        android:textColor="#FF7F7F7F"
+        android:textSize="10sp" />
+</layout>

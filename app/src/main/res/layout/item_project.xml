@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="item"
+            type="com.lcg.ycjy.model.item.ItemProject" />
+    </data>
+
+    <androidx.cardview.widget.CardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/activity_margin"
+        android:layout_marginTop="14dp"
+        android:layout_marginEnd="@dimen/activity_margin"
+        android:layout_marginBottom="14dp"
+        android:onClick="@{item::click}"
+        app:cardBackgroundColor="#474D58"
+        app:cardCornerRadius="8dp"
+        app:cardElevation="10dp">
+
+        <ImageView
+            android:scaleType="fitXY"
+            imgNo="@{item.bean.projectImg}"
+            android:layout_width="160dp"
+            android:layout_height="104dp"
+            android:layout_margin="12dp"
+            tools:background="@color/text_gray" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="184dp"
+            android:layout_marginTop="12dp"
+            android:layout_marginEnd="12dp"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="2"
+                android:text="@{item.bean.projectTitle}"
+                android:textColor="#FFFFFF"
+                android:textSize="16sp"
+                tools:text="ads\nadads\nadnadads" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="3dp"
+                android:ellipsize="end"
+                android:maxLines="4"
+                android:text="@{item.bean.projectSynopsis}"
+                android:textColor="@color/text_white"
+                android:textSize="12sp"
+                tools:text="ads\nadads\nadnadad\nadnadadss\nadnadadss" />
+        </LinearLayout>
+    </androidx.cardview.widget.CardView>
+</layout>

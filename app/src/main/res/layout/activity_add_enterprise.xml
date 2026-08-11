@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="model"
+            type="com.lcg.mylibrary.BaseObservableMe" />
+    </data>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:fitsSystemWindows="true"
+        android:orientation="vertical"
+        tools:context=".activity.AuthorActivity">
+
+        <include
+            layout="@layout/comment_title"
+            app:title="@{model}" />
+
+        <EditText
+            android:id="@+id/et"
+            style="@style/text_content"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginStart="@dimen/activity_margin"
+            android:layout_marginTop="50dp"
+            android:layout_marginEnd="@dimen/activity_margin"
+            android:background="@drawable/shape_corners_8"
+            android:backgroundTint="#2E3138"
+            android:hint="请输入企业名称"
+            android:lines="1"
+            android:maxLength="50"
+            android:paddingStart="@dimen/activity_margin"
+            android:paddingEnd="@dimen/activity_margin" />
+
+        <Button
+            style="@style/btn_fill"
+            android:layout_marginTop="60dp"
+            android:onClick="@{model::clickRight}"
+            android:text="保  存" />
+    </LinearLayout>
+</layout>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="model"
+            type="com.lcg.ycjy.model.RoleList" />
+    </data>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:fitsSystemWindows="true"
+        android:orientation="vertical"
+        tools:context=".activity.AuthorActivity">
+
+        <include
+            layout="@layout/comment_title"
+            app:title="@{model}" />
+
+        <TextView
+            style="@style/text_content"
+            android:layout_marginStart="@dimen/activity_margin"
+            android:layout_marginTop="26dp"
+            android:text="请选择注册角色"
+            android:textSize="25sp" />
+
+        <com.lcg.base.view.GridRadioGroup
+            items="@{model.items}"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="38dp"
+            android:layout_marginTop="50dp"
+            android:layout_marginEnd="38dp"
+            android:layout_marginBottom="100dp"
+            app:horizontalSpace="20dp"
+            app:numColumns="2"
+            app:verticalSpace="18dp" />
+
+        <Button
+            style="@style/btn_fill"
+            android:onClick="@{model::commit}"
+            android:text="完 成" />
+    </LinearLayout>
+</layout>

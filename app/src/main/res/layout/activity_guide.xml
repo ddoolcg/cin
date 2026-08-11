@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:tools="http://schemas.android.com/tools"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#212227"
+        android:clipToPadding="false"
+        android:fitsSystemWindows="true"
+        android:orientation="vertical"
+        tools:context=".activity.MainActivity">
+
+        <com.lcg.base.view.RectImageView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom"
+            android:background="@drawable/bg_splash"
+            app:ratio="375:289" />
+
+        <androidx.viewpager.widget.ViewPager
+            android:id="@+id/vp"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <TextView
+            android:id="@+id/cancel"
+            android:layout_width="50dp"
+            android:layout_height="25dp"
+            android:layout_gravity="end"
+            android:layout_marginTop="70dp"
+            android:layout_marginEnd="24dp"
+            android:background="@drawable/shape_corners_25"
+            android:gravity="center"
+            android:text="跳过"
+            android:textColor="#C7CEDB"
+            android:textSize="12sp" />
+
+        <ImageView
+            android:id="@+id/ok"
+            android:layout_width="154dp"
+            android:layout_height="70dp"
+            android:layout_gravity="bottom|center_horizontal"
+            android:layout_marginBottom="20dp"
+            android:scaleType="center"
+            android:src="@drawable/ic_guide_1_3"
+            tools:src="@drawable/ic_guide_4_3" />
+    </FrameLayout>
+</layout>

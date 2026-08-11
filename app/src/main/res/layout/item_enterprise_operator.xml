@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <data>
+
+        <variable
+            name="item"
+            type="com.lcg.ycjy.model.item.ItemEnterpriseOperator" />
+    </data>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/activity_margin"
+            android:layout_marginTop="@dimen/activity_margin"
+            android:hint="未知"
+            android:text="@{item.bean.name}"
+            android:textColor="#FFF"
+            android:textColorHint="#FFF"
+            android:textSize="18sp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/activity_margin"
+            android:layout_marginTop="12dp"
+            android:drawableStart="@drawable/ic_phone"
+            android:drawablePadding="6dp"
+            android:drawableTint="@color/text_white"
+            android:gravity="center_vertical"
+            android:hint="暂无"
+            android:text="@{item.bean.phone}"
+            android:textColor="@color/text_white"
+            android:textColorHint="@color/text_white"
+            android:textSize="15sp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/activity_margin"
+            android:layout_marginTop="12dp"
+            android:drawableStart="@drawable/ic_address"
+            android:drawablePadding="6dp"
+            android:drawableTint="@color/text_white"
+            android:gravity="center_vertical"
+            android:hint="暂无"
+            android:text="@{item.bean.mergerName}"
+            android:textColor="@color/text_white"
+            android:textColorHint="@color/text_white"
+            android:textSize="15sp" />
+
+        <View
+            style="@style/view_line_content"
+            android:layout_marginTop="@dimen/activity_margin" />
+    </LinearLayout>
+</layout>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <data>
+
+        <variable
+            name="item"
+            type="com.lcg.ycjy.model.item.ItemUser" />
+    </data>
+
+    <RelativeLayout
+        android:layout_width="84dp"
+        android:layout_height="72dp"
+        android:onClick="@{item::click}">
+
+        <ImageView
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_centerHorizontal="true"
+            android:src="@drawable/ic_role_more" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentBottom="true"
+            android:layout_centerHorizontal="true"
+            android:ellipsize="middle"
+            android:text="更多"
+            android:textColor="#C7CEDB"
+            android:textSize="12sp" />
+    </RelativeLayout>
+</layout>

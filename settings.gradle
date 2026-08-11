@@ -1,0 +1,11 @@
+rootProject.name = "建材行业资讯"
+include ':base'
+include ':image'
+include ':app'
+include ':location'
+include ':AliyunVideoCommon'
+include ':AliyunPlayerBase'
+include ':Aliyunplayer:AlivcPlayerTools'
+include ':Aliyunplayer:player_demo'
+include ':AliyunPlayerBase'
+include ':jiguang'

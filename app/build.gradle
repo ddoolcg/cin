@@ -1,0 +1,305 @@
+plugins {
+    id 'com.android.application'
+    id 'kotlin-android'
+    id 'kotlin-kapt'
+    id 'auto-field'   //页面数据自动恢复存储插件
+    id 'com.huawei.agconnect'
+}
+
+android {
+    compileSdk 31
+
+    defaultConfig {
+        applicationId "com.lcg.ycjy"
+        minSdk 23
+        targetSdk 31
+        versionCode 101
+        versionName "1.1"
+        ndk {
+            //选择要添加的对应 cpu 类型的 .so 库。
+            abiFilters 'armeabi-v7a', 'arm64-v8a'
+            // 还可以添加 'armeabi', 'x86', 'x86_64', 'mips', 'mips64'
+        }
+        buildConfigField "String", "BASE_URL", "\"https://ycjy-api.lcg.de5.net\""
+        buildConfigField "String", "TINKER_ID", "\"${getTinkerIdValue()}\""
+        manifestPlaceholders = [
+                packName      : defaultConfig.applicationId,
+                JPUSH_PKGNAME : applicationId,
+                JSHARE_PKGNAME: applicationId,
+                JPUSH_APPKEY  : "ec6385b10ccd374f0f483940", //JPush 上注册的包名对应的 Appkey.
+                JPUSH_CHANNEL : "developer-default", //暂时填写默认值即可.
+                MEIZU_APPKEY  : "MZ-魅族的APPKEY",
+                MEIZU_APPID   : "MZ-魅族的APPID",
+                XIAOMI_APPID  : "MI-小米的APPID",
+                XIAOMI_APPKEY : "MI-小米的APPKEY",
+                OPPO_APPKEY   : "OP-oppo的APPKEY",
+                OPPO_APPID    : "OP-oppo的APPID",
+                OPPO_APPSECRET: "OP-oppo的APPSECRET",
+                VIVO_APPKEY   : "vivo的APPKEY",
+                VIVO_APPID    : "vivo的APPID",
+                HONOR_APPID   : "Honor的APP ID",
+                TENCENT_APPID : "102016580",//腾讯开放平台注册应用得到的appId
+        ]
+    }
+    signingConfigs {
+        config {
+            keyAlias 'gift'
+            keyPassword '13552182889'
+            storeFile file('../lei.chuguang.jks')
+            storePassword 'lei.chuguang.jks'
+        }
+    }
+    buildTypes {
+        release {
+            buildConfigField "String", "USERNAME", "\"\""
+            buildConfigField "String", "PASSWORD", "\"\""
+            minifyEnabled true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            signingConfig signingConfigs.config
+        }
+        debug {
+            buildConfigField "String", "USERNAME", "\"13800000001\""
+            buildConfigField "String", "PASSWORD", "\"123456\""
+            signingConfig signingConfigs.config
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+    kotlinOptions {
+        jvmTarget = '1.8'
+    }
+    buildFeatures {
+        dataBinding true
+        viewBinding = true
+    }
+}
+
+dependencies {
+    implementation project(path: ':base')
+    implementation project(path: ':image')
+    implementation project(path: ':location')
+    implementation project(path: ':Aliyunplayer:AlivcPlayerTools')
+    implementation project(path: ':jiguang')
+//    //华为请按照厂商文档配置主 gradle 华为镜像依赖和添加 agconnect-services.json 后再打开此依赖
+    implementation 'com.huawei.hms:push:6.3.0.304'
+    implementation fileTree(include: ['*.jar',"*.aar"], dir: 'libs')
+    implementation "androidx.core:core-splashscreen:1.0.0"
+    implementation 'com.github.yalantis:ucrop:2.2.6'
+    //databinding适配器代码生成
+    annotationProcessor "androidx.databinding:databinding-compiler:$gradle_version"
+    //
+    implementation 'cn.jiguang.sdk:jshare:2.0.0'
+    implementation 'cn.jiguang.sdk:jshare-qqmodel:2.0.0'
+    implementation 'cn.jiguang.sdk:jshare-wechatmodel:2.0.0'
+    //热更新start
+    implementation "androidx.multidex:multidex:2.0.1"
+    api("com.tencent.tinker:tinker-android-lib:${TINKER_VERSION}") { changing = true }
+    implementation("com.tencent.tinker:tinker-android-loader:${TINKER_VERSION}") { changing = true }
+    annotationProcessor("com.tencent.tinker:tinker-android-anno:${TINKER_VERSION}") { changing = true }
+    compileOnly("com.tencent.tinker:tinker-android-anno:${TINKER_VERSION}") { changing = true }
+    compileOnly("com.tencent.tinker:tinker-android-anno-support:${TINKER_VERSION}") { changing = true }
+    //热更新end
+}
+
+/*****************************热更新 start*******************************/
+def bakPath = file("${buildDir}/../../bakApk/")
+def old = "portable-1.1-02251843"  //TODO 热更新文件修改
+def msg = "1.BUG修复<br/>2.<font color='#FF0000'>重大更新。</font>"
+/**Tinker 相关配置----------------开始-----------------------------------*/
+ext {
+    tinkerEnabled = true
+    tinkerOldApkPath = "${bakPath}/${old}.apk"
+    tinkerApplyMappingPath = "${bakPath}/${old}-mapping.txt"
+    tinkerApplyResourcePath = "${bakPath}/${old}-R.txt"
+    tinkerBuildFlavorDirectory = "${bakPath}/${old}"
+}
+
+def gitSha() {
+    try {
+        String gitRev = 'git rev-parse --short HEAD'.execute(null, project.rootDir).text.trim()
+        if (gitRev == null) {
+            throw new GradleException("can't get git rev, you should add git to system path or just input test value, such as 'testTinkerId'")
+        }
+        return gitRev
+    } catch (Exception e) {
+        throw new GradleException("can't get git rev, you should add git to system path or just input test value, such as 'testTinkerId'")
+    }
+}
+
+def getOldApkPath() {
+    return hasProperty("OLD_APK") ? OLD_APK : ext.tinkerOldApkPath
+}
+
+def getApplyMappingPath() {
+    return hasProperty("APPLY_MAPPING") ? APPLY_MAPPING : ext.tinkerApplyMappingPath
+}
+
+def getApplyResourceMappingPath() {
+    return hasProperty("APPLY_RESOURCE") ? APPLY_RESOURCE : ext.tinkerApplyResourcePath
+}
+
+def getTinkerIdValue() {
+    return hasProperty("TINKER_ID") ? TINKER_ID : android.defaultConfig.versionName
+}
+
+def buildWithTinker() {
+    return hasProperty("TINKER_ENABLE") ? TINKER_ENABLE : ext.tinkerEnabled
+}
+
+def getTinkerBuildFlavorDirectory() {
+    return ext.tinkerBuildFlavorDirectory
+}
+
+if (buildWithTinker()) {
+    apply plugin: 'com.tencent.tinker.patch'
+
+    tinkerPatch {
+        oldApk = getOldApkPath()
+        ignoreWarning = false
+        //from 1.9.14.5
+        allowLoaderInAnyDex = true
+        removeLoaderForAllDex = true
+        useSign = true
+        tinkerEnable = buildWithTinker()
+        buildConfig {
+            applyMapping = getApplyMappingPath()
+            applyResourceMapping = getApplyResourceMappingPath()
+            tinkerId = getTinkerIdValue()
+            keepDexApply = false
+            isProtectedApp = false
+            supportHotplugComponent = false
+        }
+
+        dex {
+            dexMode = "jar"
+            pattern = ["classes*.dex", "assets/secondary-dex-?.jar"]
+            loader = ["com.pxjy.BaseBuildInfo"]
+        }
+
+        lib {
+            pattern = ["lib/*/*.so"]
+        }
+
+        res {
+            pattern = ["res/*", "assets/*", "resources.arsc", "AndroidManifest.xml"]
+            ignoreChange = ["assets/sample_meta.txt"]
+            largeModSize = 100
+        }
+
+        packageConfig {
+            configField("patchMessage", msg)
+            configField("platform", "all")
+            configField("patchVersion", gitSha())
+        }
+        sevenZip {
+            zipArtifact = "com.tencent.mm:SevenZip:1.2.18"
+        }
+    }
+
+    List<String> flavors = new ArrayList<>();
+    project.android.productFlavors.each { flavor ->
+        flavors.add(flavor.name)
+    }
+    boolean hasFlavors = flavors.size() > 0
+    def date = new Date().format("MMddHHmm")
+    android.applicationVariants.all { variant ->
+        /**
+         * task type, you want to bak
+         */
+        def taskName = variant.name
+        tasks.all {
+//            println("---------${it.name}")
+            def newFileNamePrefix = hasFlavors ? "app-${variant.flavorName}-${project.android.defaultConfig.versionName}-${date}" : "app-${project.android.defaultConfig.versionName}-${date}"
+            if ("assemble${taskName.capitalize()}".equalsIgnoreCase(it.name) && variant.buildType.name == 'release') {
+                it.doLast {
+                    copy {
+                        def fileNamePrefix = "${project.name}-${variant.baseName}"
+                        def newApkName = "${newFileNamePrefix}.apk"
+                        def destPath = file(bakPath)
+                        //mapping
+                        println("${destPath}/${newFileNamePrefix}-mapping.txt")
+                        if (!file("${destPath}/${newFileNamePrefix}-mapping.txt").exists()) {
+                            from "${buildDir}/outputs/mapping/${variant.flavorName}Release/mapping.txt"
+                            into destPath
+                            rename { String fileName ->
+                                fileName.replace("mapping.txt", "${newFileNamePrefix}-mapping.txt")
+                            }
+                        } else {
+                            newApkName = "${newFileNamePrefix}-${date}.apk"
+                        }
+                        //apk
+                        from "${buildDir}/outputs/apk/${variant.flavorName}/release/${fileNamePrefix}.apk"
+                        into destPath
+                        rename { String fileName ->
+                            fileName.replace("${fileNamePrefix}.apk", newApkName)
+                        }
+                        //R
+                        from "${buildDir}/intermediates/symbols/${variant.flavorName}Release/R.txt"
+                        from "${buildDir}/intermediates/symbol_list/${variant.flavorName}Release/R.txt"
+                        from "${buildDir}/intermediates/runtime_symbol_list/${variant.flavorName}Release/R.txt"
+                        into destPath
+                        rename { String fileName ->
+                            fileName.replace("R.txt", "${newFileNamePrefix}-R.txt")
+                        }
+                    }
+                }
+            } else if ("tinkerPatch${taskName.capitalize()}".equalsIgnoreCase(it.name)) {
+                it.doLast {
+                    copy {
+                        def dirName = hasFlavors ? "${variant.flavorName}/tinkerPatch/${variant.dirName}" : "tinkerPatch/${variant.dirName}"
+                        def destPath = hasFlavors ? file("${bakPath}/${project.android.defaultConfig.versionName}/${variant.flavorName}") : file("${bakPath}/${project.android.defaultConfig.versionName}")
+                        from "${buildDir}/outputs/apk/${dirName}/${project.name}-${variant.dirName}-patch_signed_7zip.apk"
+                        into destPath
+                        rename { String fileName ->
+                            fileName.replace("${project.name}-${variant.dirName}-patch_signed_7zip.apk", "${gitSha()}.apk")
+                        }
+                    }
+                    //
+                    if (variant.buildType.name == 'release') {
+                        new File("${bakPath}/${newFileNamePrefix}.apk").delete()
+                        new File("${bakPath}/${newFileNamePrefix}-mapping.txt").delete()
+                        new File("${bakPath}/${newFileNamePrefix}-R.txt").delete()
+                    }
+                }
+            }
+        }
+    }
+
+    project.afterEvaluate {
+        //sample use for build all flavor for one time
+        if (hasFlavors) {
+            task(tinkerPatchAllFlavorRelease) {
+                group = 'tinker'
+                def originOldPath = getTinkerBuildFlavorDirectory()
+                for (String flavor : flavors) {
+                    def tinkerTask = tasks.getByName("tinkerPatch${flavor.capitalize()}Release")
+                    dependsOn tinkerTask
+                    def preAssembleTask = tasks.getByName("process${flavor.capitalize()}ReleaseManifest")
+                    preAssembleTask.doFirst {
+                        project.tinkerPatch.oldApk = "${originOldPath}.apk"
+                        project.tinkerPatch.buildConfig.applyMapping = "${originOldPath}-mapping.txt"
+                        project.tinkerPatch.buildConfig.applyResourceMapping = "${originOldPath}-R.txt"
+                    }
+                }
+            }
+
+            task(tinkerPatchAllFlavorDebug) {
+                group = 'tinker'
+                def originOldPath = getTinkerBuildFlavorDirectory()
+                for (String flavor : flavors) {
+                    def tinkerTask = tasks.getByName("tinkerPatch${flavor.capitalize()}Debug")
+                    dependsOn tinkerTask
+                    def preAssembleTask = tasks.getByName("process${flavor.capitalize()}DebugManifest")
+                    preAssembleTask.doFirst {
+                        project.tinkerPatch.oldApk = "${originOldPath}.apk"
+                        project.tinkerPatch.buildConfig.applyMapping = "${originOldPath}-mapping.txt"
+                        project.tinkerPatch.buildConfig.applyResourceMapping = "${originOldPath}-R.txt"
+                    }
+                }
+            }
+        }
+    }
+}
+/**********************************热更新 end*********************************/

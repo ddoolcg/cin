@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <import type="android.view.View" />
+
+        <variable
+            name="model"
+            type="com.lcg.ycjy.model.detail.UserInfo" />
+    </data>
+    <!--简介-->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="16dp"
+            android:layout_marginTop="@dimen/activity_margin"
+            android:text="@{model.infoTitle}"
+            android:textColor="#ACB5C5"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            tools:text="企业信息" />
+
+        <include
+            layout="@layout/item_user_info_detail"
+            app:hint='@{model.firstDescHint}'
+            app:text='@{model.firstDesc}' />
+
+        <include
+            layout="@layout/item_user_info_detail"
+            app:hint='@{"职能部门"}'
+            app:text='@{model.info.userDept}' />
+
+        <include
+            layout="@layout/item_user_info_detail"
+            app:hint='@{"联系方式"}'
+            app:text='@{model.info.phone}' />
+
+        <include
+            layout="@layout/item_user_info_detail"
+            app:hint='@{"邮箱"}'
+            app:text='@{model.info.email}' />
+
+        <View
+            style="@style/view_line_content"
+            android:layout_marginTop="14dp" />
+
+        <include
+            layout="@layout/item_user_info_detail"
+            app:hint='@{"地址"}'
+            app:text='@{model.info.address}' />
+
+        <View
+            style="@style/view_line_content"
+            android:layout_marginTop="14dp" />
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/activity_margin"
+            android:layout_marginVertical="14dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="名片"
+                android:textColor="#7C8594"
+                android:textSize="15sp"
+                app:layout_constraintLeft_toLeftOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <ImageView
+                imgNo="@{model.info.businessCard}"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_marginLeft="42dp"
+                android:background="#FFF"
+                android:scaleType="fitXY"
+                app:layout_constraintDimensionRatio="100:62"
+                app:layout_constraintLeft_toLeftOf="parent"
+                app:layout_constraintRight_toRightOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="12dp"
+            android:background="#434954"
+            android:visibility="@{model.coreTechnology.empty?View.GONE:View.VISIBLE}" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="16dp"
+            android:layout_marginTop="@dimen/activity_margin"
+            android:text="核心技术"
+            android:textColor="#ACB5C5"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:visibility="@{model.coreTechnology.empty?View.GONE:View.VISIBLE}" />
+
+        <WebView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/activity_margin"
+            android:layout_marginVertical="14dp"
+            android:visibility="@{model.coreTechnology.empty?View.GONE:View.VISIBLE}"
+            app:html="@{model.coreTechnology}"
+            tools:ignore="WebViewLayout" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="12dp"
+            android:background="#434954" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="16dp"
+            android:layout_marginTop="@dimen/activity_margin"
+            android:text="简介"
+            android:textColor="#ACB5C5"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <WebView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/activity_margin"
+            android:layout_marginTop="14dp"
+            android:layout_marginBottom="30dp"
+            app:html="@{model.info.synopsis}"
+            tools:ignore="WebViewLayout" />
+    </LinearLayout>
+</layout>
