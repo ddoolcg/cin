@@ -41,26 +41,16 @@ android {
                 TENCENT_APPID : "102016580",//腾讯开放平台注册应用得到的appId
         ]
     }
-    signingConfigs {
-        config {
-            keyAlias 'gift'
-            keyPassword '13552182889'
-            storeFile file('../lei.chuguang.jks')
-            storePassword 'lei.chuguang.jks'
-        }
-    }
     buildTypes {
         release {
             buildConfigField "String", "USERNAME", "\"\""
             buildConfigField "String", "PASSWORD", "\"\""
             minifyEnabled true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
-            signingConfig signingConfigs.config
         }
         debug {
             buildConfigField "String", "USERNAME", "\"13800000001\""
             buildConfigField "String", "PASSWORD", "\"123456\""
-            signingConfig signingConfigs.config
         }
     }
     compileOptions {
